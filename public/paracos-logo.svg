@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" fill="none" width="100%" height="100%">
+  <!-- Paracos Cross Emblem in Ink Blue Gradient -->
+  <defs>
+    <linearGradient id="paracos-blue" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#073570" />
+      <stop offset="100%" stop-color="#1b4d89" />
+    </linearGradient>
+    <linearGradient id="cross-accent" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a75d3" />
+      <stop offset="100%" stop-color="#073570" />
+    </linearGradient>
+  </defs>
+  
+  <g transform="translate(10, 15)">
+    <!-- Rounded Shield / Cross Container -->
+    <rect x="0" y="0" width="80" height="80" rx="20" fill="url(#paracos-blue)" />
+    <!-- Stylized Pharmaceutical Cross -->
+    <path d="M40 20 V60 M20 40 H60" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+    <circle cx="40" cy="40" r="6" fill="#60a5fa" />
+  </g>
+
+  <!-- Typography: PARACOS PRO -->
+  <g transform="translate(105, 48)">
+    <text font-family="'Fraunces', Georgia, serif" font-size="34" font-weight="700" letter-spacing="-1.5" fill="#073570">
+      PARACOS
+    </text>
+    <rect x="175" y="-23" width="58" height="25" rx="5" fill="#073570" />
+    <text x="204" y="-7" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">
+      PRO
+    </text>
+  </g>
+  
+  <g transform="translate(107, 72)">
+    <text font-family="'Geist', system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.8" fill="#64748b">
+      CENTRALE DE GROS B2B
+    </text>
+  </g>
+</svg>
