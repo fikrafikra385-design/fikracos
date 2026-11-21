@@ -1,13 +1,8 @@
 import { NextResponse } from "next/server";
+import { getSettings } from "@/lib/catalog";
 
+/** Public settings (no secrets). Kept for any external caller of the old endpoint. */
 export async function GET() {
-  return NextResponse.json({
-    settings: {
-      phone: "0550 00 00 00",
-      whatsappNumber: "213550000000",
-      instagramUrl: "https://instagram.com",
-      facebookUrl: "https://facebook.com",
-      affiliateEmail: "contact@paracos.dz",
-    },
-  });
+  const settings = await getSettings();
+  return NextResponse.json({ settings });
 }

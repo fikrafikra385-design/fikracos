@@ -1,81 +1,38 @@
-import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { timingSafeEqual } from "node:crypto";
+import { NextResponse, type NextRequest } from "next/server";
+import { reconcileCatalog } from "@/lib/sync";
 
+function secretMatches(given: string | null, expected: string) {
+  if (!given) return false;
+  const a = Buffer.from(given);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+/**
+ * Target of a Supabase Database Webhook on public."Product" (INSERT/UPDATE/DELETE).
+ * Header required: x-paracos-sync-secret: <SYNC_SECRET_KEY>.
+ * The payload is never stored: prices and lots in it are simply ignored.
+ */
 export async function POST(req: NextRequest) {
-  try {
-    const rawPayload = await req.json();
-
-    // Verification of shared HMAC / Sync Secret if configured
-    const syncSecret = process.env.SYNC_SECRET_KEY;
-    if (syncSecret) {
-      const authHeader = req.headers.get("x-paracos-sync-secret");
-      if (authHeader !== syncSecret) {
-        return NextResponse.json({ error: "Unauthorized: Invalid sync secret" }, { status: 401 });
-      }
-    }
-
-    const record = rawPayload.record || rawPayload;
-    if (!record || !record.name) {
-      return NextResponse.json({ error: "Invalid product payload" }, { status: 400 });
-    }
-
-    // STRICT SANITIZATION LAYER:
-    // 1. Completely remove all consumer pricing
-    // 2. Completely eliminate any lot / expiry arrays
-    const sanitizedProduct = {
-      id: record.id || `p_${Date.now()}`,
-      parafikra_original_id: record.id,
-      name: record.name.trim(),
-      slug: record.slug || record.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-      brand: record.brand || null,
-      description: record.description || "",
-      long_description: record.longDescription || null,
-      ingredients: record.ingredients || null,
-      usage: record.usage || null,
-      sku: record.sku || `SKU-${Date.now().toString().slice(-6)}`,
-      barcode: record.barcode || null,
-      images: Array.isArray(record.images) 
-        ? record.images.map((img: any) => typeof img === "string" ? img : img.url || img.filename)
-        : [],
-      category_id: record.categoryId || "cat_general",
-      is_b2b_visible: record.publicationStatus === "published" || true,
-      updated_at: new Date().toISOString(),
-      // EXCLUDED EXPLICITLY: price, costPrice, compareAtPrice, lots
-    };
-
-    // Store in Supabase if database configured
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const serviceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-    if (supabaseUrl && serviceKey) {
-      const supabase = createClient(supabaseUrl, serviceKey);
-      
-      const { error } = await supabase
-        .from("b2b_products")
-        .upsert(sanitizedProduct, { onConflict: "parafikra_original_id" });
-
-      if (error) {
-        console.error("Supabase upsert error:", error);
-      }
-
-      // Log sync
-      await supabase.from("sync_logs").insert({
-        sync_type: "WEBHOOK_REALTIME",
-        status: error ? "FAILED" : "SUCCESS",
-        items_processed: 1,
-        items_updated: 1,
-        error_message: error ? error.message : null,
-      });
-    }
-
-    return NextResponse.json({
-      success: true,
-      action: "sanitized_and_synced",
-      sku: sanitizedProduct.sku,
-      product: sanitizedProduct.name,
-    });
-  } catch (err: any) {
-    console.error("Sync error:", err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  const secret = process.env.SYNC_SECRET_KEY;
+  if (!secret) return NextResponse.json({ error: "SYNC_SECRET_KEY non configuré" }, { status: 503 });
+  if (!secretMatches(req.headers.get("x-paracos-sync-secret"), secret)) {
+    return NextResponse.json({ error: "Secret de synchronisation invalide" }, { status: 401 });
   }
+
+  let payload: { type?: string; table?: string; record?: { id?: string; publicationStatus?: string } | null; old_record?: { id?: string } | null };
+  try {
+    payload = await req.json();
+  } catch {
+    return NextResponse.json({ error: "JSON invalide" }, { status: 400 });
+  }
+
+  const result = await reconcileCatalog({
+    type: "WEBHOOK_REALTIME",
+    record: payload.record ?? payload.old_record ?? null,
+    eventType: payload.type ?? null,
+  });
+  if (!result.ok) return NextResponse.json({ error: result.error }, { status: 500 });
+  return NextResponse.json({ success: true, product: payload.record?.id ?? payload.old_record?.id ?? null });
 }

@@ -1,120 +1,88 @@
-import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { after, NextResponse, type NextRequest } from "next/server";
+import { dbErrorResponse } from "@/lib/db-errors";
+import { activeProfile, getSession } from "@/lib/auth";
+import { getCatalog, getSettings } from "@/lib/catalog";
+import { createAdminClient } from "@/lib/supabase/server";
+import { clientIp, sendCapiEvent, sha256 } from "@/lib/meta/capi";
+import { buildWhatsAppMessage } from "@/lib/whatsapp";
 
-// In-memory fallback buffer for analytics when running standalone or dev
-declare global {
-  var __paracosClickStats: Array<{
-    id: string;
-    product_id: string;
-    product_name: string;
-    product_sku: string;
-    profile_id?: string | null;
-    client_name?: string | null;
-    institution_type?: string | null;
-    generated_message: string;
-    meta_event_id?: string;
-    ip_hash: string;
-    created_at: string;
-  }> | undefined;
-}
-
-global.__paracosClickStats = global.__paracosClickStats || [];
-
+/**
+ * SRS FR-05: journal one WhatsApp intent. The client only sends the product id;
+ * identity and the message are rebuilt here so the log cannot be forged.
+ * The same event id is forwarded to the Conversions API (FR-06 dedup).
+ */
 export async function POST(req: NextRequest) {
+  let body: { product_id?: string; meta_event_id?: string; event_source_url?: string; fbp?: string; fbc?: string };
   try {
-    const body = await req.json();
-    const {
-      product_id,
-      product_name,
-      product_sku,
-      profile_id,
-      client_name,
-      institution_type,
-      generated_message,
-      meta_event_id,
-    } = body;
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "JSON invalide" }, { status: 400 });
+  }
+  if (!body.product_id || typeof body.product_id !== "string") {
+    return NextResponse.json({ error: "product_id requis" }, { status: 400 });
+  }
 
-    const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
-    // Simple hash for privacy
-    const ip_hash = Buffer.from(ip).toString("base64").substring(0, 12);
-    const now = new Date().toISOString();
+  const supabase = createAdminClient();
+  const catalog = await getCatalog().catch(() => []);
+  const product = catalog.find((p) => p.id === body.product_id);
+  if (!product) return NextResponse.json({ error: "Produit introuvable" }, { status: 404 });
 
-    const record = {
-      id: crypto.randomUUID(),
-      product_id: product_id || "unknown",
-      product_name: product_name || "Produit",
-      product_sku: product_sku || "SKU-N/A",
-      profile_id: profile_id || null,
-      client_name: client_name || null,
-      institution_type: institution_type || null,
-      generated_message: generated_message || "",
-      meta_event_id: meta_event_id || "",
-      ip_hash,
-      created_at: now,
-    };
+  const [session, settings] = await Promise.all([getSession(), getSettings()]);
+  const profile = activeProfile(session);
+  const message = buildWhatsAppMessage(product, profile, settings.default_message_template);
+  const ip = clientIp(req.headers);
+  const salt = process.env.LEAD_IP_SALT ?? "paracos";
+  const userAgent = req.headers.get("user-agent");
+  const eventId = typeof body.meta_event_id === "string" ? body.meta_event_id.slice(0, 120) : null;
 
-    // Store in global memory buffer
-    global.__paracosClickStats.unshift(record);
-    if (global.__paracosClickStats.length > 500) {
-      global.__paracosClickStats.pop();
-    }
+  const { data: lead, error } = await supabase
+    .from("whatsapp_click_leads")
+    .insert({
+      product_id: product.id,
+      product_name: product.name,
+      product_sku: product.sku,
+      profile_id: profile?.id ?? null,
+      institution_type: profile?.institution_type ?? null,
+      meta_event_id: eventId,
+      generated_message: message,
+      ip_hash: sha256(`${salt}:${ip ?? "unknown"}`),
+      user_agent: userAgent,
+    })
+    .select("id")
+    .single();
+  if (error) return dbErrorResponse(error);
 
-    // Attempt Supabase insert if configured
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const serviceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-    if (supabaseUrl && serviceKey) {
-      const supabase = createClient(supabaseUrl, serviceKey);
-      await supabase.from("whatsapp_click_leads").insert({
-        product_id: record.product_id,
-        profile_id: record.profile_id,
-        meta_event_id: record.meta_event_id,
-        generated_message: record.generated_message,
-        ip_hash: record.ip_hash,
-        user_agent: req.headers.get("user-agent") || null,
+  // Mirror the Lead to the Conversions API after responding, then record the outcome.
+  if (eventId) {
+    after(async () => {
+      const result = await sendCapiEvent({
+        event_name: "Lead",
+        event_id: eventId,
+        event_source_url: body.event_source_url,
+        custom_data: {
+          content_name: product.name,
+          content_category: product.category_name,
+          content_ids: [product.sku],
+          content_type: "product",
+          status: "whatsapp_opened",
+          lead_type: profile ? profile.institution_type : "ANONYME",
+        },
+        user: {
+          ip,
+          userAgent,
+          fbp: body.fbp,
+          fbc: body.fbc,
+          email: profile?.email,
+          phone: profile?.telephone,
+          externalId: profile?.id,
+        },
       });
-    }
-
-    return NextResponse.json({ success: true, loggedAt: now });
-  } catch (err: any) {
-    console.error("Error logging whatsapp click:", err);
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
-  }
-}
-
-export async function GET() {
-  // Returns stats summary for admin
-  const stats = global.__paracosClickStats || [];
-  const totalClicks = stats.length;
-
-  const productCounts: Record<string, { count: number; name: string; sku: string }> = {};
-  const institutionCounts: Record<string, number> = {
-    PHARMACIE: 0,
-    MEDECIN: 0,
-    MEDECIN_DENTISTE: 0,
-    PARAPHARMACIE: 0,
-    AUTRE: 0,
-    ANONYME: 0,
-  };
-
-  for (const s of stats) {
-    if (!productCounts[s.product_id]) {
-      productCounts[s.product_id] = { count: 0, name: s.product_name, sku: s.product_sku };
-    }
-    productCounts[s.product_id].count += 1;
-
-    const inst = s.institution_type || "ANONYME";
-    institutionCounts[inst] = (institutionCounts[inst] || 0) + 1;
+      await supabase
+        .from("whatsapp_click_leads")
+        .update({ capi_status: result.sent ? "sent" : result.reason.slice(0, 200) })
+        .eq("id", lead.id);
+    });
   }
 
-  const topProducts = Object.values(productCounts)
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 5);
-
-  return NextResponse.json({
-    totalClicks,
-    topProducts,
-    institutionCounts,
-    recentLeads: stats.slice(0, 15),
-  });
+  return NextResponse.json({ success: true });
 }

@@ -1,40 +1,26 @@
 "use client";
 
 import { create } from "zustand";
+import type { ProductB2B } from "@/lib/types";
 
-/**
- * UI store for the storefront — controls which product modal is open,
- * whether the checkout dialog is open, and which category is active.
- * Cart state lives separately in `@/lib/store/cart.ts`.
- */
+/** Storefront UI state: open product sheet, catalog filters, header search. */
 interface UIState {
   activeProductId: string | null;
-  openProduct: (id: string | null) => void;
+  /** List row of the opened product, shown while the full sheet loads. */
+  activePreview: ProductB2B | null;
+  openProduct: (id: string | null, preview?: ProductB2B | null) => void;
 
-  checkoutOpen: boolean;
-  setCheckoutOpen: (open: boolean) => void;
-
-  mobileMenuOpen: boolean;
-  setMobileMenuOpen: (open: boolean) => void;
-
-  /** Active category slug for the product grid filter */
   activeCategory: string | null;
   setActiveCategory: (slug: string | null) => void;
 
-  /** Search query synced with the header search */
   searchQuery: string;
   setSearchQuery: (q: string) => void;
 }
 
 export const useUI = create<UIState>((set) => ({
   activeProductId: null,
-  openProduct: (id) => set({ activeProductId: id }),
-
-  checkoutOpen: false,
-  setCheckoutOpen: (open) => set({ checkoutOpen: open }),
-
-  mobileMenuOpen: false,
-  setMobileMenuOpen: (open) => set({ mobileMenuOpen: open }),
+  activePreview: null,
+  openProduct: (id, preview = null) => set({ activeProductId: id, activePreview: id ? preview : null }),
 
   activeCategory: null,
   setActiveCategory: (slug) => set({ activeCategory: slug }),

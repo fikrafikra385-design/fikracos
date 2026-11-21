@@ -1,85 +1,67 @@
-"use client";
+import { Header } from "@/components/landing/header";
+import { Hero } from "@/components/landing/hero";
+import { StatsStrip } from "@/components/landing/stats-strip";
+import { Audience } from "@/components/landing/audience";
+import { Process } from "@/components/landing/process";
+import { Catalog } from "@/components/landing/catalog";
+import { WhatsAppDemo } from "@/components/landing/whatsapp-demo";
+import { BrandWall } from "@/components/landing/brand-wall";
+import { Faq } from "@/components/landing/faq";
+import { Footer } from "@/components/landing/footer";
+import { ProductDialog } from "@/components/landing/product-dialog";
+import { catalogStats, deriveCategories, getBrands, getCatalog } from "@/lib/catalog";
+import { brandOptions, filterCatalog } from "@/lib/catalog-query";
+import type { BrandItem, ProductB2B } from "@/lib/types";
 
-import { useEffect, useState } from "react";
-import { Header } from "@/components/store/header";
-import { Hero } from "@/components/store/hero";
-import { NewArrivals } from "@/components/store/new-arrivals";
-import { ProductGrid } from "@/components/store/product-grid";
-import { BestSellersGrid } from "@/components/store/bestsellers-grid";
-import { BrandWall } from "@/components/store/brand-wall";
-import { Footer } from "@/components/store/footer";
-import { ProductDetailDialog } from "@/components/store/product-detail-dialog";
-import { INITIAL_PRODUCTS, CATEGORIES, PARTNER_BRANDS } from "@/lib/data/catalog";
-import type { UserProfile, ProductB2B } from "@/lib/types";
+export default async function HomePage() {
+  const [products, brands]: [ProductB2B[], BrandItem[]] = await Promise.all([
+    getCatalog().catch((err): ProductB2B[] => {
+      console.error("[paracos] catalogue indisponible :", err instanceof Error ? err.message : err);
+      return [];
+    }),
+    getBrands().catch((): BrandItem[] => []),
+  ]);
 
-export default function HomePage() {
-  const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [products, setProducts] = useState<ProductB2B[]>(INITIAL_PRODUCTS);
+  // Only small derived data goes to the browser; the full list stays on the server.
+  const categories = deriveCategories(products);
+  const stats = catalogStats(products, brands);
+  const firstPage = filterCatalog(products, {});
+  const labs = brandOptions(products);
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem("paracos_user_profile");
-      if (stored) {
-        setProfile(JSON.parse(stored));
-      }
-    } catch {}
-  }, []);
-
-  // Split into featured segments
-  const newArrivals = products.slice(0, 4);
-  const bestSellers = products.slice(2, 6);
+  // Hero label cycles through real references that have a photo, one per brand.
+  const seenBrands = new Set<string>();
+  const showcase = products
+    .filter((p) => p.images.length && p.sku)
+    .filter((p) => {
+      const key = (p.brand ?? p.category_name).toUpperCase();
+      if (seenBrands.has(key)) return false;
+      seenBrands.add(key);
+      return true;
+    })
+    .slice(0, 8)
+    .map((p) => ({ id: p.id, name: p.name, sku: p.sku, brand: p.brand, category: p.category_name, image: p.images[0] }));
+  const demoProduct = showcase[0] ?? products[0] ?? null;
+  const fallbackBrands = labs
+    .slice()
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 24)
+    .map((b) => b.name);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f8f9fb]">
-      {/* 1. Header with announcement bar, search, language toggle, and pro account */}
+    <div className="flex min-h-screen flex-col">
       <Header />
-
       <main className="flex-1">
-        {/* 2. Hero with CareSculpture animation, drawn underline and 4-column service strip */}
-        <Hero />
-
-        {/* 3. New Arrivals (Nouveautés & rentrées de gros) */}
-        <NewArrivals
-          id="nouveautes"
-          eyebrow="NOUVEAUTÉS & RENTRÉES DE GROS"
-          title="Derniers Arrivages Laboratoires"
-          subtitle="Lots récents et références certifiées disponibles pour approvisionnement immédiat."
-          products={newArrivals}
-          profile={profile}
-        />
-
-        {/* 4. Main B2B Product Grid with search and category filtering */}
-        <ProductGrid
-          initialProducts={products}
-          categories={CATEGORIES}
-          profile={profile}
-        />
-
-        {/* 5. Best Sellers (Références Phares de Gros) */}
-        <BestSellersGrid
-          id="meilleures-ventes"
-          eyebrow="LES PLUS COMMANDÉS EN OFFICINE"
-          title="Références Phares de Gros"
-          subtitle="Les produits à plus forte rotation commandés par nos officines et cliniques partenaires."
-          products={bestSellers}
-          profile={profile}
-        />
-
-        {/* 6. Partner Laboratory Wall */}
-        <BrandWall
-          id="marques"
-          eyebrow="LABORATOIRES & FABRICANTS"
-          title="Nos Laboratoires Partenaires"
-          subtitle="Les plus grandes marques dermocosmétiques et parapharmaceutiques distribuées en gros."
-          brands={PARTNER_BRANDS}
-        />
+        <Hero stats={stats} showcase={showcase} />
+        <StatsStrip stats={stats} />
+        <Audience />
+        <Catalog initial={firstPage} totalProducts={products.length} categories={categories} brands={labs} />
+        <Process />
+        <WhatsAppDemo product={demoProduct ? { name: demoProduct.name, sku: demoProduct.sku } : null} />
+        <BrandWall brands={brands} fallback={fallbackBrands} />
+        <Faq />
       </main>
-
-      {/* 7. Footer with Wholesale Philosophy, Hotline, Contacts and Links */}
       <Footer />
-
-      {/* 8. Global B2B Product Detail Modal */}
-      <ProductDetailDialog products={products} />
+      <ProductDialog />
     </div>
   );
 }
