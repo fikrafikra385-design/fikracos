@@ -50,10 +50,10 @@ const fr = {
   "hero.pause": "Mettre l’animation en pause",
   "hero.resume": "Reprendre l’animation",
   "hero.scroll": "DÉCOUVRIR L’OFFRE PRO",
-  "pallet.title": "Palette de cartons Paracos étiquetés par référence, sans prix ni numéro de lot",
+  "pallet.title": "Palette de cartons Paracos étiquetés par référence",
   "pallet.callout1": "Étiquette Paracos",
   "pallet.callout2": "Réf. · marque · désignation",
-  "pallet.callout3": "Ni prix public, ni n° de lot",
+  "pallet.callout3": "Référence visible sur chaque carton",
 
   // Stats
   "stats.aria": "Le catalogue en chiffres",
@@ -94,7 +94,7 @@ const fr = {
   // Catalog
   "cat.eyebrow": "CATALOGUE PROFESSIONNEL",
   "cat.title": "Toutes les références,",
-  "cat.accent": "sans prix public.",
+  "cat.accent": "au même endroit.",
   "cat.lead":
     "Fiches issues du catalogue ParaFikra, mises à jour en continu. Les tarifs de gros et les disponibilités sont confirmés par le commercial.",
   "cat.searchPlaceholder": "Nom, laboratoire ou SKU",
@@ -144,7 +144,7 @@ const fr = {
   "proc.s1t": "Créez votre compte pro",
   "proc.s1": "Type d’institution, établissement, wilaya. Confirmation par email, activation immédiate.",
   "proc.s2t": "Choisissez vos références",
-  "proc.s2": "Recherche par nom, laboratoire ou SKU. Fiches complètes, sans prix public ni numéro de lot.",
+  "proc.s2": "Recherche par nom, laboratoire ou SKU. Fiches complètes.",
   "proc.s3t": "Envoyez la demande WhatsApp",
   "proc.s3": "Un clic : le message part avec la référence et vos coordonnées professionnelles.",
   "proc.s4t": "Recevez devis et livraison",
@@ -212,7 +212,7 @@ const fr = {
 
   // Auth shell
   "auth.back": "Retour au catalogue",
-  "auth.point1": "Catalogue complet ParaFikra, sans prix publics",
+  "auth.point1": "Catalogue complet ParaFikra",
   "auth.point2": "Demandes WhatsApp pré-remplies avec vos coordonnées",
   "auth.point3": "Devis de gros traité par un commercial dédié",
 
@@ -365,10 +365,10 @@ const ar: Record<DictKey, string> = {
   "hero.pause": "إيقاف الحركة مؤقتًا",
   "hero.resume": "استئناف الحركة",
   "hero.scroll": "اكتشفوا العرض المهني",
-  "pallet.title": "منصّة نقل عليها كراتين باراكوس مرقّمة بالمرجع، دون سعر ولا رقم حصّة",
+  "pallet.title": "منصّة نقل عليها كراتين باراكوس مرقّمة بالمرجع",
   "pallet.callout1": "ملصق باراكوس",
   "pallet.callout2": "المرجع · العلامة · التسمية",
-  "pallet.callout3": "دون سعر للعموم ولا رقم حصّة",
+  "pallet.callout3": "المرجع ظاهر على كلّ كرتون",
 
   "stats.aria": "الكتالوج بالأرقام",
   "stats.products": "مرجع متوفّر",
@@ -406,7 +406,7 @@ const ar: Record<DictKey, string> = {
 
   "cat.eyebrow": "الكتالوج المهني",
   "cat.title": "كلّ المراجع،",
-  "cat.accent": "دون أسعار للعموم.",
+  "cat.accent": "في مكان واحد.",
   "cat.lead": "بطاقات من كتالوج بارافكرة، محدَّثة باستمرار. يؤكّد المكلّف التجاري أسعار الجملة والتوفّر.",
   "cat.searchPlaceholder": "الاسم أو المخبر أو المرجع",
   "cat.searchAria": "البحث في الكتالوج",
@@ -453,7 +453,7 @@ const ar: Record<DictKey, string> = {
   "proc.s1t": "أنشئوا حسابكم المهني",
   "proc.s1": "نوع المؤسسة واسمها والولاية. تأكيد بالبريد الإلكتروني وتفعيل فوري.",
   "proc.s2t": "اختاروا مراجعكم",
-  "proc.s2": "بحث بالاسم أو المخبر أو المرجع. بطاقات كاملة دون سعر للعموم ولا رقم حصّة.",
+  "proc.s2": "بحث بالاسم أو المخبر أو المرجع. بطاقات كاملة.",
   "proc.s3t": "أرسلوا الطلب عبر واتساب",
   "proc.s3": "بنقرة واحدة تُرسَل الرسالة مع المرجع ومعلوماتكم المهنية.",
   "proc.s4t": "استلموا العرض والتوصيل",
@@ -515,7 +515,7 @@ const ar: Record<DictKey, string> = {
   "float.whatsapp": "واتساب المصلحة التجارية لباراكوس",
 
   "auth.back": "العودة إلى الكتالوج",
-  "auth.point1": "كتالوج بارافكرة كاملًا، دون أسعار للعموم",
+  "auth.point1": "كتالوج بارافكرة كاملًا",
   "auth.point2": "طلبات واتساب جاهزة بمعلوماتكم",
   "auth.point3": "عرض سعر الجملة يعالجه مكلّف تجاري مخصّص",
 

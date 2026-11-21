@@ -36,7 +36,7 @@ const faceY = (x: number, y: number, z: number) => {
   return `matrix(${COS} 0.5 0 1 ${e.toFixed(1)} ${f.toFixed(1)})`;
 };
 
-const INK = "#073570";
+const INK = "var(--brand)";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** 2 × 2 × 2 cartons in painter's order (back to front, bottom to top). */
@@ -65,14 +65,14 @@ function Carton({ x0, y0, z0, index, reduce }: { x0: number; y0: number; z0: num
       strokeLinejoin="round"
     >
       <polygon points={pts(iso(x0, y0, z1), iso(x1, y0, z1), iso(x1, y1, z1), iso(x0, y1, z1))} fill="#ffffff" />
-      <polygon points={pts(iso(x0, y1, z1), iso(x1, y1, z1), iso(x1, y1, z0), iso(x0, y1, z0))} fill="#eef3f9" />
-      <polygon points={pts(iso(x1, y0, z1), iso(x1, y1, z1), iso(x1, y1, z0), iso(x1, y0, z0))} fill="#dfe8f3" />
+      <polygon points={pts(iso(x0, y1, z1), iso(x1, y1, z1), iso(x1, y1, z0), iso(x0, y1, z0))} fill="var(--carton-left)" />
+      <polygon points={pts(iso(x1, y0, z1), iso(x1, y1, z1), iso(x1, y1, z0), iso(x1, y0, z0))} fill="var(--carton-right)" />
       {/* Tape across the lid, folding down the right face */}
-      <polygon points={pts(iso(x0, ym - 9, z1), iso(x1, ym - 9, z1), iso(x1, ym + 9, z1), iso(x0, ym + 9, z1))} fill="#c6d9ef" strokeOpacity=".35" />
-      <polygon points={pts(iso(x1, ym - 9, z1), iso(x1, ym + 9, z1), iso(x1, ym + 9, z1 - 14), iso(x1, ym - 9, z1 - 14))} fill="#b9cde6" strokeOpacity=".35" />
+      <polygon points={pts(iso(x0, ym - 9, z1), iso(x1, ym - 9, z1), iso(x1, ym + 9, z1), iso(x0, ym + 9, z1))} fill="var(--brand-tint)" strokeOpacity=".35" />
+      <polygon points={pts(iso(x1, ym - 9, z1), iso(x1, ym + 9, z1), iso(x1, ym + 9, z1 - 14), iso(x1, ym - 9, z1 - 14))} fill="var(--carton-tape)" strokeOpacity=".35" />
       {/* Hand-hold cut-out on the front face */}
       <g transform={faceY(x0, y1, z1)}>
-        <rect x={W / 2 - 16} y="13" width="32" height="8" rx="4" fill="#dbe5f1" strokeOpacity=".5" />
+        <rect x={W / 2 - 16} y="13" width="32" height="8" rx="4" fill="var(--carton-left)" strokeOpacity=".5" />
       </g>
     </motion.g>
   );
@@ -150,9 +150,9 @@ export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; pause
           strokeWidth=".9"
           strokeLinejoin="round"
         >
-          <polygon points={pts(iso(-6, -6, 0), iso(lx + 6, -6, 0), iso(lx + 6, ly + 6, 0), iso(-6, ly + 6, 0))} fill="#f4f7fb" />
-          <polygon points={pts(iso(-6, ly + 6, 0), iso(lx + 6, ly + 6, 0), iso(lx + 6, ly + 6, -PALLET), iso(-6, ly + 6, -PALLET))} fill="#e3ebf5" />
-          <polygon points={pts(iso(lx + 6, -6, 0), iso(lx + 6, ly + 6, 0), iso(lx + 6, ly + 6, -PALLET), iso(lx + 6, -6, -PALLET))} fill="#d3dfee" />
+          <polygon points={pts(iso(-6, -6, 0), iso(lx + 6, -6, 0), iso(lx + 6, ly + 6, 0), iso(-6, ly + 6, 0))} fill="var(--carton-top)" />
+          <polygon points={pts(iso(-6, ly + 6, 0), iso(lx + 6, ly + 6, 0), iso(lx + 6, ly + 6, -PALLET), iso(-6, ly + 6, -PALLET))} fill="var(--carton-left)" />
+          <polygon points={pts(iso(lx + 6, -6, 0), iso(lx + 6, ly + 6, 0), iso(lx + 6, ly + 6, -PALLET), iso(lx + 6, -6, -PALLET))} fill="var(--carton-right)" />
           {[0.18, 0.5, 0.82].map((t) => (
             <g key={t}>
               <polygon
@@ -162,7 +162,7 @@ export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; pause
                   iso(-6 + t * (lx + 12) + 14, ly + 6, -PALLET + 3),
                   iso(-6 + t * (lx + 12) - 14, ly + 6, -PALLET + 3),
                 )}
-                fill="#c3d3e6"
+                fill="var(--carton-tape)"
                 strokeOpacity=".35"
               />
               <polygon
@@ -172,7 +172,7 @@ export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; pause
                   iso(lx + 6, -6 + t * (ly + 12) + 12, -PALLET + 3),
                   iso(lx + 6, -6 + t * (ly + 12) - 12, -PALLET + 3),
                 )}
-                fill="#b8cae0"
+                fill="var(--carton-shade)"
                 strokeOpacity=".35"
               />
             </g>
@@ -244,7 +244,7 @@ export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; pause
                 x="14"
                 width="92"
                 height=".8"
-                fill="#2a75d3"
+                fill="var(--brand-accent)"
                 initial={{ y: 59 }}
                 animate={{ y: [59, 77, 59] }}
                 transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
@@ -274,10 +274,10 @@ export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; pause
             <text x={rtl ? 636 : 514} y="314" fill={INK} fontSize={rtl ? 10 : 9} fontWeight="600">
               {t("pallet.callout1")}
             </text>
-            <text x={rtl ? 636 : 514} y="328" fill="#697c94" fontSize={rtl ? 9 : 8}>
+            <text x={rtl ? 636 : 514} y="328" fill="var(--slate)" fontSize={rtl ? 9 : 8}>
               {t("pallet.callout2")}
             </text>
-            <text x={rtl ? 636 : 514} y="341" fill="#697c94" fontSize={rtl ? 9 : 8}>
+            <text x={rtl ? 636 : 514} y="341" fill="var(--slate)" fontSize={rtl ? 9 : 8}>
               {t("pallet.callout3")}
             </text>
           </g>

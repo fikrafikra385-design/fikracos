@@ -25,10 +25,10 @@ export function SupplyMark() {
         <path d="M180 70 260 108 180 146 100 108Z" fill="#ffffff" fillOpacity=".1" stroke="#ffffff" strokeOpacity=".7" />
         <path d="M100 108v74l80 38v-74z" fill="#ffffff" fillOpacity=".04" stroke="#ffffff" strokeOpacity=".7" />
         <path d="M260 108v74l-80 38v-74z" fill="#ffffff" fillOpacity=".08" stroke="#ffffff" strokeOpacity=".7" />
-        <path className="b2b-supply-tape" pathLength={1} d="M140 89 220 127v20" stroke="#9fc0e6" strokeWidth="5" strokeLinecap="round" />
+        <path className="b2b-supply-tape" pathLength={1} d="M140 89 220 127v20" stroke="var(--brand-tint-2)" strokeWidth="5" strokeLinecap="round" />
         <path d="M118 150l26 12M118 160l18 8" stroke="#ffffff" strokeOpacity=".5" />
         <g className="b2b-supply-seal">
-          <circle cx="224" cy="170" r="13" fill="#073570" stroke="#ffffff" strokeOpacity=".8" />
+          <circle cx="224" cy="170" r="13" fill="var(--brand)" stroke="#ffffff" strokeOpacity=".8" />
           <path d="m218 170 4 4 8-8" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" />
         </g>
       </g>

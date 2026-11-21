@@ -68,7 +68,7 @@ export function Header() {
       <header className="pf-header">
         <div className="pf-header-inner">
           <Link href="/" aria-label="Paracos" className="shrink-0">
-            <img src="/logo.svg" width={142} height={44} alt="Paracos" className="b2b-logo" />
+            <img src="/logo.svg" width={157} height={44} alt="Paracos" className="b2b-logo" />
           </Link>
 
           <nav className={open ? "pf-nav is-open" : "pf-nav"} aria-label={t("nav.main")}>

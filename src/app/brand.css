@@ -1,0 +1,38 @@
+/*
+ * Brand palette: the single source of truth for every colour on the site.
+ * Derived from the Fikracos logo (public/brand/fikracos-logo.svg, fill #65000B).
+ * Change a value here and the landing page, admin, auth pages, SVG animations
+ * and charts follow. Mirror --brand in src/lib/brand.ts (used for the
+ * browser theme-color meta tag, which cannot read CSS variables).
+ */
+:root {
+  /* Core brand */
+  --brand: #65000b;          /* logo burgundy: headings, buttons, strokes */
+  --brand-2: #8a1424;        /* lighter step: hover, gradients */
+  --brand-deep: #3f0007;     /* darkest step: admin sidebar, pressed states */
+  --brand-accent: #b3303d;   /* live accent: highlights, progress, focus */
+
+  /* Light tints, for use on top of --brand */
+  --brand-tint: #ecd0d3;
+  --brand-tint-2: #cfa6ab;
+
+  /* Neutrals, warmed toward the brand hue */
+  --paper: #fbf8f8;          /* page background */
+  --mist: #f6eded;           /* soft panels */
+  --line: #e9dcdc;           /* hairlines and borders */
+  --slate: #7a6a6d;          /* secondary text */
+  --slate-light: #a8979a;    /* tertiary text, text on dark */
+
+  /* Illustration (pallet and carton shading) */
+  --carton-top: #fbf4f4;
+  --carton-left: #f3e9e9;
+  --carton-right: #e8d9d9;
+  --carton-tape: #dcbfc2;
+  --carton-shade: #d3b4b8;
+
+  /* Functional */
+  --danger: #a1262a;
+  --white: #ffffff;
+  --wa: #25d366;             /* WhatsApp green, fixed by WhatsApp's own brand */
+  --wa-deep: #128c4a;
+}

@@ -57,7 +57,7 @@ export function Footer() {
       </div>
 
       <div className="pf-footer-bottom">
-        <img src="/logo.svg" alt="Paracos" width={126} height={40} className="b2b-logo" />
+        <img src="/logo.svg" alt="Paracos" width={143} height={40} className="b2b-logo" />
         <nav className="b2b-footer-links" aria-label={t("footer.legalAria")}>
           <Link href="/mentions-legales">{t("footer.legal")}</Link>
           <Link href="/confidentialite">{t("footer.privacy")}</Link>

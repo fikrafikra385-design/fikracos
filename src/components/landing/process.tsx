@@ -74,26 +74,26 @@ export function Process() {
 
         <div ref={ref} className="b2b-process-track">
           <svg className="b2b-process-line is-h" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="0" y1="2" x2="1000" y2="2" stroke="#073570" strokeOpacity=".12" vectorEffect="non-scaling-stroke" />
+            <line x1="0" y1="2" x2="1000" y2="2" stroke="var(--brand)" strokeOpacity=".12" vectorEffect="non-scaling-stroke" />
             <motion.line
               x1="0"
               y1="2"
               x2="1000"
               y2="2"
-              stroke="#073570"
+              stroke="var(--brand)"
               strokeWidth="1.5"
               vectorEffect="non-scaling-stroke"
               style={reduce ? undefined : { pathLength: progress }}
             />
           </svg>
           <svg className="b2b-process-line is-v" viewBox="0 0 4 1000" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="2" y1="0" x2="2" y2="1000" stroke="#073570" strokeOpacity=".12" vectorEffect="non-scaling-stroke" />
+            <line x1="2" y1="0" x2="2" y2="1000" stroke="var(--brand)" strokeOpacity=".12" vectorEffect="non-scaling-stroke" />
             <motion.line
               x1="2"
               y1="0"
               x2="2"
               y2="1000"
-              stroke="#073570"
+              stroke="var(--brand)"
               strokeWidth="1.5"
               vectorEffect="non-scaling-stroke"
               style={reduce ? undefined : { pathLength: progress }}

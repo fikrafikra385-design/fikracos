@@ -20,7 +20,7 @@ export async function AuthShell({
     <div className="b2b-auth">
       <aside className="b2b-auth-aside" aria-hidden="true">
         <Link href="/" className="b2b-auth-logo">
-          <img src="/logo.svg" alt="" width={142} height={44} className="b2b-logo brightness-0 invert" />
+          <img src="/logo.svg" alt="" width={157} height={44} className="b2b-logo brightness-0 invert" />
         </Link>
         <div className="b2b-auth-art">
           <SupplyMark />

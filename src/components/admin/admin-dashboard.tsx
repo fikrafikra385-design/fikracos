@@ -30,7 +30,7 @@ const SYSTEM: ViewId[] = ["sync", "settings"];
 function Brand({ onNavigate }: { onNavigate: () => void }) {
   return (
     <Link href="/admin" className="pf-admin-brand" onClick={(e) => { e.preventDefault(); onNavigate(); }} aria-label="Paracos — vue d’ensemble">
-      <img src="/logo.svg" alt="Paracos" width={142} height={44} />
+      <img src="/logo.svg" alt="Paracos" width={157} height={44} />
       <span>ESPACE DE GESTION B2B</span>
     </Link>
   );
@@ -116,7 +116,7 @@ export function AdminDashboard({ adminEmail, adminName }: { adminEmail: string; 
           <button type="button" onClick={() => setMenuOpen(true)} aria-label="Ouvrir la navigation">
             <Menu size={22} />
           </button>
-          <img src="/logo.svg" alt="Paracos" width={112} height={35} />
+          <img src="/logo.svg" alt="Paracos" width={125} height={35} />
           <Link href="/" aria-label="Voir le site">
             <ArrowUpRight size={20} />
           </Link>

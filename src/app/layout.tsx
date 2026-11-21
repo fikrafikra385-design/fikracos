@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Geist, Fraunces, Noto_Sans_Arabic } from "next/font/google";
+import "./brand.css";
 import "./globals.css";
 import "./b2b.css";
+import { BRAND } from "@/lib/brand";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ParacosProvider } from "@/components/paracos-provider";
@@ -27,12 +29,12 @@ const META = {
   fr: {
     title: "Paracos — Grossiste parapharmaceutique & médical en Algérie",
     description:
-      "Plateforme réservée aux professionnels de santé : pharmacies, médecins, chirurgiens-dentistes, parapharmacies et laboratoires. Catalogue de gros sans prix publics, devis et commande via WhatsApp, livraison 58 wilayas.",
+      "Plateforme réservée aux professionnels de santé : pharmacies, médecins, chirurgiens-dentistes, parapharmacies et laboratoires. Catalogue de gros, devis et commande via WhatsApp, livraison 58 wilayas.",
   },
   ar: {
     title: "باراكوس — موزّع بالجملة للمواد شبه الصيدلانية والطبية في الجزائر",
     description:
-      "منصّة مخصّصة لمهنيي الصحة: الصيدليات والأطباء وجرّاحو الأسنان وشبه الصيدليات والمخابر. كتالوج بالجملة دون أسعار للعموم، عروض أسعار وطلبات عبر واتساب، توصيل إلى 58 ولاية.",
+      "منصّة مخصّصة لمهنيي الصحة: الصيدليات والأطباء وجرّاحو الأسنان وشبه الصيدليات والمخابر. كتالوج بالجملة، عروض أسعار وطلبات عبر واتساب، توصيل إلى 58 ولاية.",
   },
 };
 
@@ -48,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#073570", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: BRAND, width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [session, settings, lang] = await Promise.all([getSession(), getSettings(), getLang()]);

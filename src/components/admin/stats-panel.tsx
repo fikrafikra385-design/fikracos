@@ -31,7 +31,7 @@ function Bars({ series }: { series: Stats["series"] }) {
       {series.map((s, i) => {
         const h = (s.count / max) * 36;
         return (
-          <rect key={s.day} x={i * w + w * 0.15} y={40 - h} width={w * 0.7} height={h} rx="0.4" fill="#073570" opacity={s.count ? 0.85 : 0.12}>
+          <rect key={s.day} x={i * w + w * 0.15} y={40 - h} width={w * 0.7} height={h} rx="0.4" fill="var(--brand)" opacity={s.count ? 0.85 : 0.12}>
             <title>{`${s.day} : ${s.count}`}</title>
           </rect>
         );

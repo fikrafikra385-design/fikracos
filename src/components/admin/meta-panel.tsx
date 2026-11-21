@@ -61,7 +61,7 @@ function Daily({ rows, money }: { rows: Insights["daily"]; money: (n: number) =>
       {rows.map((r, i) => {
         const h = (r.spend / max) * 36;
         return (
-          <rect key={r.date} x={i * w + w * 0.15} y={40 - h} width={w * 0.7} height={h} rx="0.4" fill="#073570" opacity={r.spend ? 0.85 : 0.12}>
+          <rect key={r.date} x={i * w + w * 0.15} y={40 - h} width={w * 0.7} height={h} rx="0.4" fill="var(--brand)" opacity={r.spend ? 0.85 : 0.12}>
             <title>{`${r.date} : ${money(r.spend)} · ${r.leads} lead(s) Meta`}</title>
           </rect>
         );

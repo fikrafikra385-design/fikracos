@@ -201,7 +201,7 @@ export function Catalog({
         ) : (
           !loading && (
             <div className="b2b-empty">
-              <svg viewBox="0 0 120 90" fill="none" stroke="#073570" strokeWidth="1.3" aria-hidden="true">
+              <svg viewBox="0 0 120 90" fill="none" stroke="var(--brand)" strokeWidth="1.3" aria-hidden="true">
                 <path d="M60 14 98 32 60 50 22 32Z" strokeOpacity=".6" />
                 <path d="M22 32v30l38 18V50M98 32v30L60 80" strokeOpacity=".6" />
                 <path d="M44 24l38 18" strokeOpacity=".3" />
