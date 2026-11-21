@@ -38,7 +38,7 @@ export async function reconcileCatalog(options: {
       else updated = 1;
     }
 
-    revalidateTag(CATALOG_TAG, "max");
+    revalidateTag(CATALOG_TAG, { expire: 0 });
 
     const { data } = await supabase
       .from("sync_logs")

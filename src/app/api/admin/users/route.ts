@@ -8,17 +8,30 @@ export async function GET(req: Request) {
   const auth = await requireAdmin();
   if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
 
-  const q = new URL(req.url).searchParams.get("q")?.trim();
-  let query = createAdminClient().from("b2b_profiles").select("*").order("created_at", { ascending: false }).limit(500);
+  const params = new URL(req.url).searchParams;
+  const q = params.get("q")?.trim();
+  const type = params.get("type");
+  const status = params.get("status");
+  const wilaya = params.get("wilaya");
+  let query = createAdminClient()
+    .from("b2b_profiles")
+    .select("*", { count: "exact" })
+    .order("created_at", { ascending: false })
+    .limit(500);
+  if (type) query = query.eq("institution_type", type);
+  if (wilaya) query = query.eq("wilaya", wilaya);
+  if (status === "suspended") query = query.eq("is_active", false);
+  if (status === "active") query = query.eq("is_active", true).eq("is_email_confirmed", true);
+  if (status === "unconfirmed") query = query.eq("is_active", true).eq("is_email_confirmed", false);
   if (q) {
     const term = q.replace(/[%,()]/g, " ");
     query = query.or(
       `nom.ilike.%${term}%,prenom.ilike.%${term}%,email.ilike.%${term}%,telephone.ilike.%${term}%,nom_etablissement.ilike.%${term}%,wilaya.ilike.%${term}%`,
     );
   }
-  const { data, error } = await query;
+  const { data, error, count } = await query;
   if (error) return dbErrorResponse(error);
-  return NextResponse.json({ users: data });
+  return NextResponse.json({ users: data, total: count ?? data?.length ?? 0 });
 }
 
 /** FR-04: admin creates a client directly. The account is confirmed and active immediately. */

@@ -63,6 +63,6 @@ export async function PATCH(req: Request) {
     .select()
     .single();
   if (error) return dbErrorResponse(error);
-  revalidateTag(SETTINGS_TAG, "max");
+  revalidateTag(SETTINGS_TAG, { expire: 0 });
   return NextResponse.json({ settings: data });
 }

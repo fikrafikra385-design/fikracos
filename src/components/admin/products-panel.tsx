@@ -27,15 +27,19 @@ export function ProductsPanel() {
   const all = useMemo(() => data?.products ?? [], [data]);
 
   const categories = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const p of all) if (p.category_name) map.set(p.category_name, (map.get(p.category_name) ?? 0) + 1);
-    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "fr"));
+    const map = new Map<string, { name: string; n: number }>();
+    for (const p of all) {
+      const cur = map.get(p.category_id);
+      if (cur) cur.n += 1;
+      else map.set(p.category_id, { name: p.category_name || "Sans catégorie", n: 1 });
+    }
+    return [...map.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name, "fr"));
   }, [all]);
 
   const brands = useMemo(() => {
     const map = new Map<string, number>();
     for (const p of all) {
-      if (category && p.category_name !== category) continue;
+      if (category && p.category_id !== category) continue;
       if (p.brand) map.set(p.brand, (map.get(p.brand) ?? 0) + 1);
     }
     return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "fr"));
@@ -47,7 +51,7 @@ export function ProductsPanel() {
       if (filter === "visible" && !p.is_b2b_visible) return false;
       if (filter === "hidden" && p.is_b2b_visible) return false;
       if (filter === "nopack" && p.packaging) return false;
-      if (category && p.category_name !== category) return false;
+      if (category && p.category_id !== category) return false;
       if (brand && p.brand !== brand) return false;
       const hay = fold(`${p.name} ${p.brand ?? ""} ${p.sku} ${p.category_name ?? ""}`);
       return terms.every((t) => hay.includes(t));
@@ -126,9 +130,9 @@ export function ProductsPanel() {
           aria-label="Catégorie"
         >
           <option value="">Toutes les catégories</option>
-          {categories.map(([name, n]) => (
-            <option key={name} value={name}>
-              {name} ({n})
+          {categories.map(([id, c]) => (
+            <option key={id} value={id}>
+              {c.name} ({c.n})
             </option>
           ))}
         </select>

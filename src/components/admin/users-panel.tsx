@@ -210,26 +210,21 @@ function UserEditor({
 export function UsersPanel() {
   const [q, setQ] = useState("");
   const [search, setSearch] = useState("");
-  const { data, error, loading, setData } = useApi<{ users: UserProfile[] }>(
-    `/api/admin/users${search ? `?q=${encodeURIComponent(search)}` : ""}`,
-  );
-  const [editing, setEditing] = useState<UserProfile | null>(null);
-  const [creating, setCreating] = useState(false);
-  const [preset, setPreset] = useState<Partial<Draft> | undefined>();
   const [type, setType] = useState("");
   const [status, setStatus] = useState<"" | "active" | "suspended" | "unconfirmed">("");
   const [wilaya, setWilaya] = useState("");
-
-  const all = data?.users ?? [];
-  const wilayas = [...new Set(all.map((u) => u.wilaya).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
-  const users = all.filter((u) => {
-    if (type && u.institution_type !== type) return false;
-    if (wilaya && u.wilaya !== wilaya) return false;
-    if (status === "suspended") return !u.is_active;
-    if (status === "active") return u.is_active && u.is_email_confirmed;
-    if (status === "unconfirmed") return u.is_active && !u.is_email_confirmed;
-    return true;
-  });
+  const qs = new URLSearchParams();
+  if (search) qs.set("q", search);
+  if (type) qs.set("type", type);
+  if (status) qs.set("status", status);
+  if (wilaya) qs.set("wilaya", wilaya);
+  const { data, error, loading, setData } = useApi<{ users: UserProfile[]; total: number }>(
+    `/api/admin/users${qs.size ? `?${qs}` : ""}`,
+  );
+  const [preset, setPreset] = useState<Partial<Draft> | undefined>();
+  const users = data?.users ?? [];
+  const [editing, setEditing] = useState<UserProfile | null>(null);
+  const [creating, setCreating] = useState(false);
   const dirty = !!(type || status || wilaya || q);
 
   useEffect(() => {
@@ -241,7 +236,7 @@ export function UsersPanel() {
     setData((d) => {
       const users = d?.users ?? [];
       const exists = users.some((x) => x.id === u.id);
-      return { users: exists ? users.map((x) => (x.id === u.id ? u : x)) : [u, ...users] };
+      return { users: exists ? users.map((x) => (x.id === u.id ? u : x)) : [u, ...users], total: (d?.total ?? 0) + (exists ? 0 : 1) };
     });
   }
 
@@ -292,21 +287,21 @@ export function UsersPanel() {
           <option value="">Toutes les institutions</option>
           {INSTITUTION_TYPES.map((t) => (
             <option key={t} value={t}>
-              {INSTITUTION_LABELS[t]} ({all.filter((u) => u.institution_type === t).length})
+              {INSTITUTION_LABELS[t]}
             </option>
           ))}
         </select>
         <select value={status} onChange={(e) => setStatus(e.target.value as typeof status)} aria-label="Statut">
           <option value="">Tous les statuts</option>
           <option value="active">Actifs</option>
-          <option value="suspended">Suspendus ({all.filter((u) => !u.is_active).length})</option>
+          <option value="suspended">Suspendus</option>
           <option value="unconfirmed">Email non confirmé</option>
         </select>
         <select value={wilaya} onChange={(e) => setWilaya(e.target.value)} aria-label="Wilaya">
           <option value="">Toutes les wilayas</option>
-          {wilayas.map((w) => (
-            <option key={w} value={w}>
-              {w}
+          {WILAYAS.map((w) => (
+            <option key={w.code} value={wilayaLabel(w)}>
+              {wilayaLabel(w)}
             </option>
           ))}
         </select>
@@ -333,7 +328,7 @@ export function UsersPanel() {
         <div className="b2b-admin-card">
           <p className="b2b-muted">
             {users.length} client{users.length > 1 ? "s" : ""}
-            {users.length !== all.length ? ` sur ${all.length}` : ""}
+            {(data?.total ?? 0) > users.length ? ` sur ${data?.total}` : ""}
           </p>
           <div className="b2b-table-wrap">
             <table className="b2b-table">

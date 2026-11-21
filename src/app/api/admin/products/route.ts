@@ -45,6 +45,6 @@ export async function PATCH(req: Request) {
 
   const { error } = await supabase.from("b2b_product_overrides").upsert(rows, { onConflict: "product_id" });
   if (error) return dbErrorResponse(error);
-  revalidateTag(CATALOG_TAG, "max");
+  revalidateTag(CATALOG_TAG, { expire: 0 });
   return NextResponse.json({ updated: rows.length });
 }

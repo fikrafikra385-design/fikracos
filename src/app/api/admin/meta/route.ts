@@ -89,7 +89,7 @@ export async function POST(req: Request) {
     updated_at: new Date().toISOString(),
   });
   if (error) return dbErrorResponse(error);
-  revalidateTag(SETTINGS_TAG, "max");
+  revalidateTag(SETTINGS_TAG, { expire: 0 });
 
   if (!check.ok) return NextResponse.json({ error: check.error }, { status: 422 });
   return NextResponse.json({ ok: true, accountName: check.accountName, pixelName: check.pixelName });
@@ -100,6 +100,6 @@ export async function DELETE() {
   if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
   const { error } = await createAdminClient().from("b2b_meta_connection").delete().eq("id", 1);
   if (error) return dbErrorResponse(error);
-  revalidateTag(SETTINGS_TAG, "max");
+  revalidateTag(SETTINGS_TAG, { expire: 0 });
   return NextResponse.json({ ok: true });
 }
