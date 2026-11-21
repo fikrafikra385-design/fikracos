@@ -25,7 +25,7 @@ export async function PATCH(req: Request) {
     is_b2b_visible?: boolean;
     packaging?: string | null;
   };
-  const ids = Array.isArray(body.ids) ? body.ids.filter((id) => typeof id === "string").slice(0, 1000) : [];
+  const ids = Array.isArray(body.ids) ? body.ids.filter((id) => typeof id === "string").slice(0, 500) : [];
   if (!ids.length) return NextResponse.json({ error: "Aucun produit sélectionné" }, { status: 400 });
 
   const supabase = createAdminClient();

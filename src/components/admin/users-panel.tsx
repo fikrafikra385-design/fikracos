@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Ban, CheckCircle2, Pencil, Search, UserPlus } from "lucide-react";
+import { Ban, CheckCircle2, FlaskConical, Pencil, Search, UserPlus } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { INSTITUTION_LABELS, INSTITUTION_TYPES, type InstitutionType, type UserProfile } from "@/lib/types";
 import { WILAYAS, wilayaLabel } from "@/lib/data/wilayas";
@@ -37,6 +37,19 @@ const EMPTY: Draft = {
   is_active: true,
 };
 
+const TEST_ACCOUNTS: Array<Partial<Draft>> = [
+  { institution_type: "PHARMACIE", nom: "Benali", prenom: "Karim", nom_etablissement: "Pharmacie El Amel (test)", wilaya: "16 - Alger", commune: "Bab Ezzouar", telephone: "0550000001" },
+  { institution_type: "MEDECIN", nom: "Haddad", prenom: "Samira", nom_etablissement: "Cabinet Dr Haddad (test)", wilaya: "31 - Oran", commune: "Es Senia", telephone: "0550000002" },
+  { institution_type: "LABORATOIRE", nom: "Messaoudi", prenom: "Yacine", nom_etablissement: "Laboratoire Atlas (test)", wilaya: "25 - Constantine", commune: "El Khroub", telephone: "0550000003" },
+];
+
+function testPreset(): Partial<Draft> {
+  const base = TEST_ACCOUNTS[Math.floor(Math.random() * TEST_ACCOUNTS.length)];
+  const id = Math.random().toString(36).slice(2, 6);
+  const pw = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("");
+  return { ...base, email: `test.${id}@fikracos.dz`, password: `${pw}A1`, is_active: true };
+}
+
 function toDraft(u: UserProfile): Draft {
   return {
     email: u.email,
@@ -55,11 +68,13 @@ function toDraft(u: UserProfile): Draft {
 
 function UserEditor({
   user,
+  preset,
   open,
   onClose,
   onSaved,
 }: {
   user: UserProfile | null;
+  preset?: Partial<Draft>;
   open: boolean;
   onClose: () => void;
   onSaved: (u: UserProfile) => void;
@@ -69,9 +84,9 @@ function UserEditor({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setDraft(user ? toDraft(user) : EMPTY);
+    setDraft(user ? toDraft(user) : { ...EMPTY, ...preset });
     setError(null);
-  }, [user, open]);
+  }, [user, preset, open]);
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
 
@@ -86,7 +101,8 @@ function UserEditor({
       const res = user
         ? await api<{ user: UserProfile }>(`/api/admin/users/${user.id}`, { method: "PATCH", body: JSON.stringify(payload) })
         : await api<{ user: UserProfile }>("/api/admin/users", { method: "POST", body: JSON.stringify(payload) });
-      toast.success(user ? "Client mis à jour" : "Compte client créé");
+      if (user) toast.success("Client mis à jour");
+      else toast.success("Compte client créé", { description: `${draft.email} · mot de passe : ${draft.password}`, duration: 20000 });
       onSaved(res.user);
       onClose();
     } catch (err) {
@@ -199,6 +215,22 @@ export function UsersPanel() {
   );
   const [editing, setEditing] = useState<UserProfile | null>(null);
   const [creating, setCreating] = useState(false);
+  const [preset, setPreset] = useState<Partial<Draft> | undefined>();
+  const [type, setType] = useState("");
+  const [status, setStatus] = useState<"" | "active" | "suspended" | "unconfirmed">("");
+  const [wilaya, setWilaya] = useState("");
+
+  const all = data?.users ?? [];
+  const wilayas = [...new Set(all.map((u) => u.wilaya).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  const users = all.filter((u) => {
+    if (type && u.institution_type !== type) return false;
+    if (wilaya && u.wilaya !== wilaya) return false;
+    if (status === "suspended") return !u.is_active;
+    if (status === "active") return u.is_active && u.is_email_confirmed;
+    if (status === "unconfirmed") return u.is_active && !u.is_email_confirmed;
+    return true;
+  });
+  const dirty = !!(type || status || wilaya || q);
 
   useEffect(() => {
     const id = setTimeout(() => setSearch(q.trim()), 350);
@@ -229,21 +261,80 @@ export function UsersPanel() {
   return (
     <section>
       <header className="b2b-admin-head">
-        <button type="button" className="pf-button" onClick={() => setCreating(true)}>
+        <button
+          type="button"
+          className="b2b-ghost-button"
+          onClick={() => {
+            setPreset(testPreset());
+            setCreating(true);
+          }}
+        >
+          <FlaskConical size={16} /> Compte de test
+        </button>
+        <button
+          type="button"
+          className="pf-button"
+          onClick={() => {
+            setPreset(undefined);
+            setCreating(true);
+          }}
+        >
           <UserPlus size={16} /> Nouveau client
         </button>
       </header>
 
-      <label className="b2b-catalog-search b2b-admin-search">
-        <Search size={16} />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom, email, téléphone, établissement, wilaya" />
-      </label>
+      <div className="b2b-admin-toolbar is-wrap">
+        <label className="b2b-catalog-search b2b-admin-search">
+          <Search size={16} />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom, email, téléphone, établissement, wilaya" />
+        </label>
+        <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Type d’institution">
+          <option value="">Toutes les institutions</option>
+          {INSTITUTION_TYPES.map((t) => (
+            <option key={t} value={t}>
+              {INSTITUTION_LABELS[t]} ({all.filter((u) => u.institution_type === t).length})
+            </option>
+          ))}
+        </select>
+        <select value={status} onChange={(e) => setStatus(e.target.value as typeof status)} aria-label="Statut">
+          <option value="">Tous les statuts</option>
+          <option value="active">Actifs</option>
+          <option value="suspended">Suspendus ({all.filter((u) => !u.is_active).length})</option>
+          <option value="unconfirmed">Email non confirmé</option>
+        </select>
+        <select value={wilaya} onChange={(e) => setWilaya(e.target.value)} aria-label="Wilaya">
+          <option value="">Toutes les wilayas</option>
+          {wilayas.map((w) => (
+            <option key={w} value={w}>
+              {w}
+            </option>
+          ))}
+        </select>
+        {dirty && (
+          <button
+            type="button"
+            className="b2b-link-button"
+            onClick={() => {
+              setQ("");
+              setType("");
+              setStatus("");
+              setWilaya("");
+            }}
+          >
+            Réinitialiser
+          </button>
+        )}
+      </div>
 
       {error && <p className="b2b-error">{error}</p>}
       {loading && !data && <p className="b2b-admin-loading">Chargement…</p>}
 
       {data && (
         <div className="b2b-admin-card">
+          <p className="b2b-muted">
+            {users.length} client{users.length > 1 ? "s" : ""}
+            {users.length !== all.length ? ` sur ${all.length}` : ""}
+          </p>
           <div className="b2b-table-wrap">
             <table className="b2b-table">
               <thead>
@@ -257,7 +348,7 @@ export function UsersPanel() {
                 </tr>
               </thead>
               <tbody>
-                {data.users.map((u) => (
+                {users.map((u) => (
                   <tr key={u.id} className={u.is_active ? "" : "is-muted"}>
                     <td data-label="Client">
                       <strong>
@@ -295,7 +386,7 @@ export function UsersPanel() {
                     </td>
                   </tr>
                 ))}
-                {!data.users.length && (
+                {!users.length && (
                   <tr>
                     <td colSpan={6} className="b2b-muted">
                       Aucun client.
@@ -310,6 +401,7 @@ export function UsersPanel() {
 
       <UserEditor
         user={editing}
+        preset={preset}
         open={creating || !!editing}
         onClose={() => {
           setEditing(null);
