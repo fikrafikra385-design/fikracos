@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 export const MIGRATION_HINT =
-  "Tables Paracos absentes : exécutez supabase/migrations/20261121000000_paracos_b2b.sql dans l'éditeur SQL de Supabase.";
+  "Tables Fikracos absentes : exécutez supabase/migrations/20261121000000_paracos_b2b.sql dans l'éditeur SQL de Supabase.";
 
 export function isMissingRelation(error: { code?: string; message?: string } | null | undefined) {
   if (!error) return false;

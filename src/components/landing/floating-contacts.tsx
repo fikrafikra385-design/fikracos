@@ -50,7 +50,7 @@ export function FloatingContacts() {
       )}
       {phone && (
         <a
-          href={buildWhatsAppUrl(phone, "Bonjour, je souhaite des informations sur l'approvisionnement en gros Paracos.")}
+          href={buildWhatsAppUrl(phone, "Bonjour, je souhaite des informations sur l'approvisionnement en gros Fikracos.")}
           target="_blank"
           rel="noopener noreferrer"
           className="pf-whatsapp"

@@ -177,7 +177,7 @@ export function slim(p: ProductB2B): ProductB2B {
 function getCatalogChunk(index: number, scope: "public" | "admin" = "public") {
   return unstable_cache(
     async (): Promise<ProductB2B[]> => {
-      // Admin scope includes products hidden from Paracos, so it needs the secret key.
+      // Admin scope includes products hidden from Fikracos, so it needs the secret key.
       const client = scope === "admin" ? adminOrNull() : publicClient();
       if (!client) throw new Error("Supabase non configuré (NEXT_PUBLIC_SUPABASE_URL / clés Supabase)");
       const from = index * CACHE_PAGE;
@@ -354,7 +354,7 @@ export const getSettings = unstable_cache(
       meta_pixel_id: (meta?.is_active && meta.pixel_id) || b2b?.meta_pixel_id || DEFAULT_SETTINGS.meta_pixel_id,
       commercial_phone: b2b?.commercial_phone || storefront?.phone || null,
       commercial_email: b2b?.commercial_email || null,
-      // Paracos' own accounts only: ParaFikra's links are not inherited.
+      // Fikracos' own accounts only: ParaFikra's links are not inherited.
       instagram_url: b2b?.instagram_url || null,
       facebook_url: b2b?.facebook_url || null,
     };

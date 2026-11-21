@@ -137,7 +137,7 @@ export function ProductsPanel() {
                         type="button"
                         className={`b2b-visibility ${p.is_b2b_visible ? "is-on" : ""}`}
                         onClick={() => void patch([p.id], { is_b2b_visible: !p.is_b2b_visible })}
-                        aria-label={p.is_b2b_visible ? "Masquer sur Paracos" : "Afficher sur Paracos"}
+                        aria-label={p.is_b2b_visible ? "Masquer sur Fikracos" : "Afficher sur Fikracos"}
                       >
                         {p.is_b2b_visible ? <Eye size={15} /> : <EyeOff size={15} />}
                       </button>

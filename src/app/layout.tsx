@@ -27,12 +27,12 @@ const notoArabic = Noto_Sans_Arabic({ variable: "--font-arabic", subsets: ["arab
 
 const META = {
   fr: {
-    title: "Paracos — Grossiste parapharmaceutique & médical en Algérie",
+    title: "Fikracos — Grossiste parapharmaceutique & médical en Algérie",
     description:
       "Plateforme réservée aux professionnels de santé : pharmacies, médecins, chirurgiens-dentistes, parapharmacies et laboratoires. Catalogue de gros, devis et commande via WhatsApp, livraison 58 wilayas.",
   },
   ar: {
-    title: "باراكوس — موزّع بالجملة للمواد شبه الصيدلانية والطبية في الجزائر",
+    title: "فكراكوس — موزّع بالجملة للمواد شبه الصيدلانية والطبية في الجزائر",
     description:
       "منصّة مخصّصة لمهنيي الصحة: الصيدليات والأطباء وجرّاحو الأسنان وشبه الصيدليات والمخابر. كتالوج بالجملة، عروض أسعار وطلبات عبر واتساب، توصيل إلى 58 ولاية.",
   },

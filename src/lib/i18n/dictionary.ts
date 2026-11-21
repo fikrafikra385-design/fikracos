@@ -7,7 +7,7 @@ import type { Lang } from "./config";
  */
 const fr = {
   // Header
-  "header.announcement": "Paracos — Plateforme dédiée aux professionnels de santé & vente en gros",
+  "header.announcement": "Fikracos — Plateforme dédiée aux professionnels de santé & vente en gros",
   "header.sales": "Service commercial",
   "nav.catalog": "Catalogue",
   "nav.rayons": "Rayons",
@@ -50,8 +50,8 @@ const fr = {
   "hero.pause": "Mettre l’animation en pause",
   "hero.resume": "Reprendre l’animation",
   "hero.scroll": "DÉCOUVRIR L’OFFRE PRO",
-  "pallet.title": "Palette de cartons Paracos étiquetés par référence",
-  "pallet.callout1": "Étiquette Paracos",
+  "pallet.title": "Palette de cartons Fikracos étiquetés par référence",
+  "pallet.callout1": "Étiquette Fikracos",
   "pallet.callout2": "Réf. · marque · désignation",
   "pallet.callout3": "Référence visible sur chaque carton",
 
@@ -71,7 +71,7 @@ const fr = {
   "aud.title": "Un seul fournisseur pour",
   "aud.accent": "chaque profession de santé.",
   "aud.lead":
-    "Paracos est réservé aux professionnels. Le compte pro identifie votre établissement : le commercial sait à qui il répond avant même d’ouvrir la conversation.",
+    "Fikracos est réservé aux professionnels. Le compte pro identifie votre établissement : le commercial sait à qui il répond avant même d’ouvrir la conversation.",
   "aud.pharmaTitle": "Pharmacies d’officine",
   "aud.pharmaText": "Réassort dermocosmétique et compléments au carton, sans passer par plusieurs dépositaires.",
   "aud.pharmaNeeds": "Dermocosmétique|Compléments|Puériculture",
@@ -136,10 +136,10 @@ const fr = {
 
   // Process
   "proc.eyebrow": "COMMENT COMMANDER",
-  "proc.title": "Pas de panier, pas de paiement en ligne.",
-  "proc.accent": "Une conversation.",
+  "proc.title": "Votre commande,",
+  "proc.accent": "en une conversation.",
   "proc.lead":
-    "Les prix de gros dépendent des volumes et du laboratoire. Paracos vous met en relation directe avec le service commercial, avec toute l’information nécessaire dans le premier message.",
+    "Les prix de gros dépendent des volumes et du laboratoire. Fikracos vous met en relation directe avec le service commercial, avec toute l’information nécessaire dans le premier message.",
   "proc.step": "Étape {n}",
   "proc.s1t": "Créez votre compte pro",
   "proc.s1": "Type d’institution, établissement, wilaya. Confirmation par email, activation immédiate.",
@@ -155,13 +155,13 @@ const fr = {
   "demo.title": "Le commercial reçoit",
   "demo.accent": "tout ce qu’il faut.",
   "demo.lead":
-    "Sans compte, la demande indique le produit et sa référence. Avec un compte pro confirmé, Paracos ajoute votre identité, votre établissement, votre téléphone et votre wilaya. Le devis arrive plus vite.",
+    "Sans compte, la demande indique le produit et sa référence. Avec un compte pro confirmé, Fikracos ajoute votre identité, votre établissement, votre téléphone et votre wilaya. Le devis arrive plus vite.",
   "demo.tabs": "Type de demande",
   "demo.visitor": "Visiteur",
   "demo.pro": "Compte pro",
   "demo.cta": "Créer mon compte professionnel",
   "demo.phoneAria": "Aperçu du message WhatsApp",
-  "demo.service": "Paracos · Service commercial",
+  "demo.service": "Fikracos · Service commercial",
   "demo.online": "en ligne",
   "demo.typing": "rédaction…",
   "demo.today": "Aujourd’hui",
@@ -188,7 +188,7 @@ const fr = {
     "Non. Sans compte, la demande WhatsApp contient le produit et sa référence. Avec un compte confirmé, elle inclut aussi vos coordonnées professionnelles, ce qui évite les échanges préalables.",
   "faq.q4": "Les produits sont-ils les mêmes que sur ParaFikra ?",
   "faq.a4":
-    "Oui. Paracos lit directement le catalogue ParaFikra. Une fiche ajoutée ou modifiée côté ParaFikra apparaît ici sans intervention.",
+    "Oui. Fikracos lit directement le catalogue ParaFikra. Une fiche ajoutée ou modifiée côté ParaFikra apparaît ici sans intervention.",
   "faq.q5": "Comment se passe la livraison ?",
   "faq.a5":
     "Après confirmation du devis, la marchandise est expédiée au carton vers votre officine ou votre cabinet, dans les 58 wilayas. Les délais sont précisés par le commercial.",
@@ -205,10 +205,10 @@ const fr = {
   "footer.privacy": "Confidentialité",
   "footer.terms": "Conditions professionnelles",
   "footer.synced": "Catalogue synchronisé avec ParaFikra",
-  "float.aria": "Paracos sur les réseaux",
-  "float.instagram": "Instagram Paracos",
-  "float.facebook": "Facebook Paracos",
-  "float.whatsapp": "WhatsApp commercial Paracos",
+  "float.aria": "Fikracos sur les réseaux",
+  "float.instagram": "Instagram Fikracos",
+  "float.facebook": "Facebook Fikracos",
+  "float.whatsapp": "WhatsApp commercial Fikracos",
 
   // Auth shell
   "auth.back": "Retour au catalogue",
@@ -217,7 +217,7 @@ const fr = {
   "auth.point3": "Devis de gros traité par un commercial dédié",
 
   // Login
-  "login.meta": "Connexion professionnelle — Paracos",
+  "login.meta": "Connexion professionnelle — Fikracos",
   "login.eyebrow": "ESPACE PROFESSIONNEL",
   "login.title": "Accédez à vos",
   "login.accent": "demandes de gros.",
@@ -244,7 +244,7 @@ const fr = {
   "login.errResetEmail": "Saisissez votre email pour recevoir le lien de réinitialisation.",
 
   // Register
-  "reg.meta": "Inscription professionnelle — Paracos",
+  "reg.meta": "Inscription professionnelle — Fikracos",
   "reg.eyebrow": "OUVERTURE DE COMPTE PRO",
   "reg.title": "Un compte,",
   "reg.accent": "des devis plus rapides.",
@@ -290,7 +290,7 @@ const fr = {
   "val.password": "Le mot de passe doit contenir au moins 8 caractères.",
 
   // Account
-  "acc.meta": "Mon compte professionnel — Paracos",
+  "acc.meta": "Mon compte professionnel — Fikracos",
   "acc.eyebrow": "MON COMPTE PRO",
   "acc.lead": "Ces coordonnées sont jointes à chacune de vos demandes WhatsApp. Gardez-les à jour pour un devis sans aller-retour.",
   "acc.institution": "Institution",
@@ -323,7 +323,7 @@ const fr = {
 export type DictKey = keyof typeof fr;
 
 const ar: Record<DictKey, string> = {
-  "header.announcement": "باراكوس — منصّة مخصّصة لمهنيي الصحة والبيع بالجملة",
+  "header.announcement": "فكراكوس — منصّة مخصّصة لمهنيي الصحة والبيع بالجملة",
   "header.sales": "المصلحة التجارية",
   "nav.catalog": "الكتالوج",
   "nav.rayons": "الأقسام",
@@ -365,8 +365,8 @@ const ar: Record<DictKey, string> = {
   "hero.pause": "إيقاف الحركة مؤقتًا",
   "hero.resume": "استئناف الحركة",
   "hero.scroll": "اكتشفوا العرض المهني",
-  "pallet.title": "منصّة نقل عليها كراتين باراكوس مرقّمة بالمرجع",
-  "pallet.callout1": "ملصق باراكوس",
+  "pallet.title": "منصّة نقل عليها كراتين فكراكوس مرقّمة بالمرجع",
+  "pallet.callout1": "ملصق فكراكوس",
   "pallet.callout2": "المرجع · العلامة · التسمية",
   "pallet.callout3": "المرجع ظاهر على كلّ كرتون",
 
@@ -384,7 +384,7 @@ const ar: Record<DictKey, string> = {
   "aud.title": "مورّد واحد",
   "aud.accent": "لكلّ مهن الصحة.",
   "aud.lead":
-    "باراكوس مخصّصة للمهنيين فقط. يعرّف الحساب المهني بمؤسستكم، فيعرف المكلّف التجاري من يحادث قبل أن يفتح المحادثة.",
+    "فكراكوس مخصّصة للمهنيين فقط. يعرّف الحساب المهني بمؤسستكم، فيعرف المكلّف التجاري من يحادث قبل أن يفتح المحادثة.",
   "aud.pharmaTitle": "الصيدليات",
   "aud.pharmaText": "تموين بمنتجات التجميل الجلدي والمكمّلات بالكرتون، دون المرور بعدّة موزّعين.",
   "aud.pharmaNeeds": "تجميل جلدي|مكمّلات غذائية|رعاية الرضّع",
@@ -445,10 +445,10 @@ const ar: Record<DictKey, string> = {
   "sheet.image": "صورة {n}",
 
   "proc.eyebrow": "كيفية الطلب",
-  "proc.title": "لا سلّة ولا دفع إلكتروني.",
-  "proc.accent": "مجرّد محادثة.",
+  "proc.title": "طلبكم،",
+  "proc.accent": "في محادثة واحدة.",
   "proc.lead":
-    "تتغيّر أسعار الجملة حسب الكميات والمخبر. تضعكم باراكوس في اتصال مباشر مع المصلحة التجارية، مع كلّ المعلومات اللازمة في الرسالة الأولى.",
+    "تتغيّر أسعار الجملة حسب الكميات والمخبر. تضعكم فكراكوس في اتصال مباشر مع المصلحة التجارية، مع كلّ المعلومات اللازمة في الرسالة الأولى.",
   "proc.step": "الخطوة {n}",
   "proc.s1t": "أنشئوا حسابكم المهني",
   "proc.s1": "نوع المؤسسة واسمها والولاية. تأكيد بالبريد الإلكتروني وتفعيل فوري.",
@@ -463,13 +463,13 @@ const ar: Record<DictKey, string> = {
   "demo.title": "يتلقّى المكلّف التجاري",
   "demo.accent": "كلّ ما يلزمه.",
   "demo.lead":
-    "دون حساب، يتضمّن الطلب المنتج ومرجعه. مع حساب مهني مؤكَّد، تضيف باراكوس هويتكم ومؤسستكم وهاتفكم وولايتكم، فيصلكم عرض السعر أسرع.",
+    "دون حساب، يتضمّن الطلب المنتج ومرجعه. مع حساب مهني مؤكَّد، تضيف فكراكوس هويتكم ومؤسستكم وهاتفكم وولايتكم، فيصلكم عرض السعر أسرع.",
   "demo.tabs": "نوع الطلب",
   "demo.visitor": "زائر",
   "demo.pro": "حساب مهني",
   "demo.cta": "إنشاء حسابي المهني",
   "demo.phoneAria": "معاينة رسالة واتساب",
-  "demo.service": "باراكوس · المصلحة التجارية",
+  "demo.service": "فكراكوس · المصلحة التجارية",
   "demo.online": "متّصل",
   "demo.typing": "يكتب…",
   "demo.today": "اليوم",
@@ -493,7 +493,7 @@ const ar: Record<DictKey, string> = {
   "faq.a3":
     "لا. دون حساب، تتضمّن رسالة واتساب المنتج ومرجعه. ومع حساب مؤكَّد، تتضمّن أيضًا معلوماتكم المهنية، ما يغني عن تبادل الرسائل المسبق.",
   "faq.q4": "هل المنتجات هي نفسها الموجودة في بارافكرة؟",
-  "faq.a4": "نعم. تقرأ باراكوس كتالوج بارافكرة مباشرةً، وكلّ بطاقة تُضاف أو تُعدَّل هناك تظهر هنا دون أيّ تدخّل.",
+  "faq.a4": "نعم. تقرأ فكراكوس كتالوج بارافكرة مباشرةً، وكلّ بطاقة تُضاف أو تُعدَّل هناك تظهر هنا دون أيّ تدخّل.",
   "faq.q5": "كيف يتمّ التوصيل؟",
   "faq.a5":
     "بعد تأكيد عرض السعر، تُشحَن البضاعة بالكرتون إلى صيدليتكم أو عيادتكم في الولايات الـ58، ويحدّد المكلّف التجاري الآجال.",
@@ -509,17 +509,17 @@ const ar: Record<DictKey, string> = {
   "footer.privacy": "الخصوصية",
   "footer.terms": "الشروط المهنية",
   "footer.synced": "كتالوج متزامن مع بارافكرة",
-  "float.aria": "باراكوس على الشبكات الاجتماعية",
-  "float.instagram": "إنستغرام باراكوس",
-  "float.facebook": "فيسبوك باراكوس",
-  "float.whatsapp": "واتساب المصلحة التجارية لباراكوس",
+  "float.aria": "فكراكوس على الشبكات الاجتماعية",
+  "float.instagram": "إنستغرام فكراكوس",
+  "float.facebook": "فيسبوك فكراكوس",
+  "float.whatsapp": "واتساب المصلحة التجارية لفكراكوس",
 
   "auth.back": "العودة إلى الكتالوج",
   "auth.point1": "كتالوج بارافكرة كاملًا",
   "auth.point2": "طلبات واتساب جاهزة بمعلوماتكم",
   "auth.point3": "عرض سعر الجملة يعالجه مكلّف تجاري مخصّص",
 
-  "login.meta": "تسجيل الدخول المهني — باراكوس",
+  "login.meta": "تسجيل الدخول المهني — فكراكوس",
   "login.eyebrow": "الفضاء المهني",
   "login.title": "ادخلوا إلى",
   "login.accent": "طلباتكم بالجملة.",
@@ -544,7 +544,7 @@ const ar: Record<DictKey, string> = {
   "login.errConfig": "إعدادات الخادم ناقصة في هذا النشر.",
   "login.errResetEmail": "أدخلوا بريدكم الإلكتروني لاستلام رابط إعادة التعيين.",
 
-  "reg.meta": "التسجيل المهني — باراكوس",
+  "reg.meta": "التسجيل المهني — فكراكوس",
   "reg.eyebrow": "فتح حساب مهني",
   "reg.title": "حساب واحد،",
   "reg.accent": "وعروض أسعار أسرع.",
@@ -587,7 +587,7 @@ const ar: Record<DictKey, string> = {
   "val.autre": "حدّدوا نوع المؤسسة عند اختيار «أخرى».",
   "val.password": "يجب أن تتكوّن كلمة المرور من 8 أحرف على الأقل.",
 
-  "acc.meta": "حسابي المهني — باراكوس",
+  "acc.meta": "حسابي المهني — فكراكوس",
   "acc.eyebrow": "حسابي المهني",
   "acc.lead": "تُرفَق هذه المعلومات بكلّ طلب عبر واتساب. حافظوا على تحديثها للحصول على عرض سعر دون أخذ وردّ.",
   "acc.institution": "المؤسسة",

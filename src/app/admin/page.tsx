@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { AdminDashboard } from "@/components/admin/admin-dashboard";
 import { getSession } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Administration — Paracos", robots: { index: false } };
+export const metadata: Metadata = { title: "Administration — Fikracos", robots: { index: false } };
 
 export default async function AdminPage() {
   const session = await getSession();

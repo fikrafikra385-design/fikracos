@@ -1,5 +1,5 @@
-/* Paracos admin shell: ParaFikra's admin.css (same sidebar, topbar, heading),
-   adapted to the Paracos panels, plus a mobile card layout for tables. */
+/* Fikracos admin shell: ParaFikra's admin.css (same sidebar, topbar, heading),
+   adapted to the Fikracos panels, plus a mobile card layout for tables. */
 .pf-admin {
   --background: var(--mist);
   --foreground: var(--brand-deep);

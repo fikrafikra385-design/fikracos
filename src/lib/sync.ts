@@ -4,7 +4,7 @@ import { CATALOG_TAG } from "@/lib/catalog";
 import { createAdminClient } from "@/lib/supabase/server";
 
 /**
- * Paracos reads ParaFikra's tables live through the `b2b_products` view, so a
+ * Fikracos reads ParaFikra's tables live through the `b2b_products` view, so a
  * "sync" never copies rows. It invalidates the cached catalog, records what
  * the view currently exposes, and journals the run in sync_logs (FR-07).
  */

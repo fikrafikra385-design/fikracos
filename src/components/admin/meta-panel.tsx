@@ -182,7 +182,7 @@ export function MetaPanel() {
         <div>
           <span>Demandes WhatsApp ({days} j)</span>
           <strong>{fmtInt(whatsappLeads)}</strong>
-          <small>{whatsappLeads && totals.spend ? `${money(totals.spend / whatsappLeads)} / demande réelle` : "Enregistrées par Paracos"}</small>
+          <small>{whatsappLeads && totals.spend ? `${money(totals.spend / whatsappLeads)} / demande réelle` : "Enregistrées par Fikracos"}</small>
         </div>
         <div>
           <span>API Conversions (30 j)</span>

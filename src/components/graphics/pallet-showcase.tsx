@@ -192,7 +192,7 @@ export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; pause
           fill={INK}
         >
           <text x="18" y="52" fontSize="15" fontWeight="600" letterSpacing="4" fillOpacity=".78">
-            PARACOS
+            FIKRACOS
           </text>
           <text x="18" y="66" fontSize="6.5" letterSpacing="1.6" fillOpacity=".55">
             VENTE EN GROS · PRO SANTÉ
@@ -222,7 +222,7 @@ export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; pause
                   fill={INK}
                 >
                   <text x="17" y="27" fontSize="4.6" letterSpacing="1.1" fillOpacity=".55">
-                    RÉF. PARACOS
+                    RÉF. FIKRACOS
                   </text>
                   <text x="17" y="37" fontSize="8.4" fontWeight="600" fontFamily="var(--font-geist-mono), ui-monospace, monospace">
                     {short(current.sku, 16)}

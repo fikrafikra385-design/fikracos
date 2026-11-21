@@ -3,7 +3,7 @@
  *
  * Images are served by Cloudinary only; Vercel image optimization is never
  * used. URLs that already carry transformations (ParaFikra stores
- * f_auto,q_auto URLs) are returned untouched, so Paracos requests the exact
+ * f_auto,q_auto URLs) are returned untouched, so Fikracos requests the exact
  * same files ParaFikra does and hits Cloudinary's existing CDN cache instead
  * of generating new derived images (slow on first hit, and counted against
  * the free plan's transformation quota). Raw uploads get the same

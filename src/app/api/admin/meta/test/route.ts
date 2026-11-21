@@ -20,7 +20,7 @@ export async function POST(req: Request) {
       event_name: "Lead",
       event_id: `paracos-test-${Date.now()}`,
       event_source_url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://paracos.dz",
-      custom_data: { content_name: "Événement de test Paracos", status: "test" },
+      custom_data: { content_name: "Événement de test Fikracos", status: "test" },
       user: { externalId: auth.session.userId, email: auth.session.email, userAgent: req.headers.get("user-agent") },
     },
     code,

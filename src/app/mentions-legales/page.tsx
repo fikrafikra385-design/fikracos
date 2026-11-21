@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = { title: "Mentions légales — Paracos" };
+export const metadata: Metadata = { title: "Mentions légales — Fikracos" };
 
 export default function Page() {
   return (

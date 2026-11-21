@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 
 /**
  * Live campaign performance from the Meta Marketing API, next to the WhatsApp
- * leads Paracos actually recorded over the same window. No mock data.
+ * leads Fikracos actually recorded over the same window. No mock data.
  */
 export async function GET(req: Request) {
   const auth = await requireAdmin();

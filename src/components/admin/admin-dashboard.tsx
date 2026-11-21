@@ -17,7 +17,7 @@ import { MetaPanel } from "./meta-panel";
 const VIEWS = {
   stats: { label: "Vue d’ensemble", icon: BarChart3, title: "Vue d’ensemble", subtitle: "Demandes WhatsApp de gros, inscriptions et produits les plus demandés.", Panel: StatsPanel },
   users: { label: "Clients pro", icon: Users, title: "Clients professionnels", subtitle: "Création, requalification, réinitialisation et suspension des comptes.", Panel: UsersPanel },
-  products: { label: "Catalogue B2B", icon: Package, title: "Catalogue B2B", subtitle: "Produits publiés dans ParaFikra : visibilité côté Paracos et conditionnement de gros. Prix et lots ne sont jamais lus.", Panel: ProductsPanel },
+  products: { label: "Catalogue B2B", icon: Package, title: "Catalogue B2B", subtitle: "Produits publiés dans ParaFikra : visibilité côté Fikracos et conditionnement de gros. Prix et lots ne sont jamais lus.", Panel: ProductsPanel },
   meta: { label: "Meta Ads", icon: Megaphone, title: "Meta Ads", subtitle: "Connexion Pixel & API Conversions, performance des campagnes et coût par demande.", Panel: MetaPanel },
   sync: { label: "Synchronisation", icon: RefreshCw, title: "Synchronisation ParaFikra", subtitle: "Le catalogue est lu en direct ; le webhook et la réconciliation rafraîchissent le cache.", Panel: SyncPanel },
   settings: { label: "Paramètres", icon: Settings, title: "Paramètres", subtitle: "Numéro WhatsApp commercial, modèle de message et coordonnées affichées.", Panel: SettingsPanel },
@@ -29,8 +29,8 @@ const SYSTEM: ViewId[] = ["sync", "settings"];
 
 function Brand({ onNavigate }: { onNavigate: () => void }) {
   return (
-    <Link href="/admin" className="pf-admin-brand" onClick={(e) => { e.preventDefault(); onNavigate(); }} aria-label="Paracos — vue d’ensemble">
-      <img src="/logo.svg" alt="Paracos" width={157} height={44} />
+    <Link href="/admin" className="pf-admin-brand" onClick={(e) => { e.preventDefault(); onNavigate(); }} aria-label="Fikracos — vue d’ensemble">
+      <img src="/logo.svg" alt="Fikracos" width={157} height={44} />
       <span>ESPACE DE GESTION B2B</span>
     </Link>
   );
@@ -49,7 +49,7 @@ function NavList({ view, setView }: { view: ViewId; setView: (v: ViewId) => void
     );
   };
   return (
-    <nav className="pf-admin-nav" aria-label="Administration Paracos">
+    <nav className="pf-admin-nav" aria-label="Administration Fikracos">
       <span className="pf-admin-nav-label">VOTRE PLATEFORME</span>
       {MAIN.map(item)}
       <span className="pf-admin-nav-label is-second">SYSTÈME</span>
@@ -104,7 +104,7 @@ export function AdminDashboard({ adminEmail, adminName }: { adminEmail: string; 
 
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
         <SheetContent side="left" className="pf-admin-mobile-sidebar w-72 border-0 p-0">
-          <SheetTitle className="sr-only">Navigation Paracos</SheetTitle>
+          <SheetTitle className="sr-only">Navigation Fikracos</SheetTitle>
           <Brand onNavigate={() => setView("stats")} />
           <NavList view={view} setView={setView} />
           <SidebarFooter name={adminName} email={adminEmail} />
@@ -116,7 +116,7 @@ export function AdminDashboard({ adminEmail, adminName }: { adminEmail: string; 
           <button type="button" onClick={() => setMenuOpen(true)} aria-label="Ouvrir la navigation">
             <Menu size={22} />
           </button>
-          <img src="/logo.svg" alt="Paracos" width={125} height={35} />
+          <img src="/logo.svg" alt="Fikracos" width={125} height={35} />
           <Link href="/" aria-label="Voir le site">
             <ArrowUpRight size={20} />
           </Link>
@@ -131,7 +131,7 @@ export function AdminDashboard({ adminEmail, adminName }: { adminEmail: string; 
         </header>
         <div className="pf-admin-page-heading">
           <div>
-            <span className="pf-admin-kicker">PARACOS · ADMINISTRATION</span>
+            <span className="pf-admin-kicker">FIKRACOS · ADMINISTRATION</span>
             <h1>{current.title}</h1>
             <p>{current.subtitle}</p>
           </div>

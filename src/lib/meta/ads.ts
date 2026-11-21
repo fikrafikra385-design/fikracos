@@ -2,7 +2,7 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/server";
 
 /**
- * Paracos Meta Ads integration, modelled on ParaFikra's lib/meta/ads.ts:
+ * Fikracos Meta Ads integration, modelled on ParaFikra's lib/meta/ads.ts:
  * credentials live in the database (b2b_meta_connection, managed in the
  * admin), are verified live against the Graph API, and drive both the
  * browser pixel id and the Conversions API. No mock data: when Meta is not
