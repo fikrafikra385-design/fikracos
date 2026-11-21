@@ -89,6 +89,7 @@ const fr = {
   "aud.laboNeeds": "Consommables|Désinfection|Protection",
   "aud.other": "Clinique, centre de soins ou autre structure de santé : choisissez « Autre » à l’inscription.",
   "aud.create": "Créer un compte",
+  "aud.cta": "S’inscrire en tant que {type}",
 
   // Catalog
   "cat.eyebrow": "CATALOGUE PROFESSIONNEL",
@@ -401,6 +402,7 @@ const ar: Record<DictKey, string> = {
   "aud.laboNeeds": "مستهلكات|تطهير|وقاية",
   "aud.other": "عيادة أو مركز علاج أو هيكل صحي آخر: اختاروا «أخرى» عند التسجيل.",
   "aud.create": "إنشاء حساب",
+  "aud.cta": "التسجيل بصفة {type}",
 
   "cat.eyebrow": "الكتالوج المهني",
   "cat.title": "كلّ المراجع،",

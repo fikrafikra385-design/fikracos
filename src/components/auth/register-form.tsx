@@ -36,9 +36,9 @@ const INITIAL: FormState = {
   commune: "",
 };
 
-export function RegisterForm() {
+export function RegisterForm({ initialType = "PHARMACIE" }: { initialType?: InstitutionType }) {
   const { t, lang } = useI18n();
-  const [form, setForm] = useState<FormState>(INITIAL);
+  const [form, setForm] = useState<FormState>({ ...INITIAL, institution_type: initialType });
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
