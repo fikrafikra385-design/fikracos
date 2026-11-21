@@ -3,11 +3,12 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { SectionHeading } from "./section-heading";
+import { useI18n } from "@/components/i18n-provider";
+
+const STEP_KEYS = ["s1", "s2", "s3", "s4"] as const;
 
 const STEPS = [
   {
-    title: "Créez votre compte pro",
-    text: "Type d’institution, établissement, wilaya. Confirmation par email, activation immédiate.",
     icon: (
       <>
         <rect x="6" y="9" width="28" height="22" rx="3" />
@@ -17,8 +18,6 @@ const STEPS = [
     ),
   },
   {
-    title: "Choisissez vos références",
-    text: "Recherche par nom, laboratoire ou SKU. Fiches complètes, sans prix public ni numéro de lot.",
     icon: (
       <>
         <rect x="5" y="6" width="11" height="11" rx="2" />
@@ -30,8 +29,6 @@ const STEPS = [
     ),
   },
   {
-    title: "Envoyez la demande WhatsApp",
-    text: "Un clic : le message part avec la référence et vos coordonnées professionnelles.",
     icon: (
       <>
         <path d="M8 30l2-6a12 12 0 1 1 5 4.5z" />
@@ -40,8 +37,6 @@ const STEPS = [
     ),
   },
   {
-    title: "Recevez devis et livraison",
-    text: "Le commercial confirme disponibilité et prix de gros, puis expédie au carton.",
     icon: (
       <>
         <path d="M4 12h20v15H4zM24 17h6l5 5v5H24" />
@@ -56,6 +51,7 @@ const STEPS = [
 export function Process() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const { t } = useI18n();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
   const [active, setActive] = useState(reduce ? STEPS.length - 1 : -1);
@@ -69,10 +65,10 @@ export function Process() {
     <section id="processus" className="b2b-section b2b-process">
       <div className="b2b-container">
         <SectionHeading
-          eyebrow="COMMENT COMMANDER"
-          title="Pas de panier, pas de paiement en ligne."
-          accent="Une conversation."
-          lead="Les prix de gros dépendent des volumes et du laboratoire. Paracos vous met en relation directe avec le service commercial, avec toute l’information nécessaire dans le premier message."
+          eyebrow={t("proc.eyebrow")}
+          title={t("proc.title")}
+          accent={t("proc.accent")}
+          lead={t("proc.lead")}
           align="center"
         />
 
@@ -106,7 +102,7 @@ export function Process() {
 
           <ol className="b2b-process-steps">
             {STEPS.map((step, i) => (
-              <li key={step.title} className={i <= active ? "is-active" : ""}>
+              <li key={STEP_KEYS[i]} className={i <= active ? "is-active" : ""}>
                 <div className="b2b-process-icon">
                   <svg
                     viewBox="0 0 40 40"
@@ -120,9 +116,9 @@ export function Process() {
                     {step.icon}
                   </svg>
                 </div>
-                <span className="b2b-process-num">Étape {i + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
+                <span className="b2b-process-num">{t("proc.step", { n: i + 1 })}</span>
+                <h3>{t(`proc.${STEP_KEYS[i]}t` as const)}</h3>
+                <p>{t(`proc.${STEP_KEYS[i]}` as const)}</p>
               </li>
             ))}
           </ol>

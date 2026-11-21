@@ -1,4 +1,6 @@
 import { INSTITUTION_TYPES, type InstitutionType } from "./types";
+import type { Lang } from "./i18n/config";
+import { translator } from "./i18n/dictionary";
 
 export interface ProfileInput {
   email?: string;
@@ -22,22 +24,21 @@ export function normalizePhone(value: string) {
 }
 
 /**
- * Shared by the register form and the admin API. `partial` allows updates that
- * only touch a few fields. Returns the first error in French, or null.
+ * Shared by the register form, the account form and the admin API. `partial`
+ * allows updates that only touch a few fields. Returns the first error in the
+ * requested language (French for the admin API), or null.
  */
-export function validateProfile(input: ProfileInput, partial = false): string | null {
+export function validateProfile(input: ProfileInput, partial = false, lang: Lang = "fr"): string | null {
+  const t = translator(lang);
   const need = (v: unknown) => !partial || v !== undefined;
-  if (need(input.nom) && !input.nom?.trim()) return "Le nom est obligatoire.";
-  if (need(input.prenom) && !input.prenom?.trim()) return "Le prénom est obligatoire.";
-  if (need(input.email) && !EMAIL.test(input.email?.trim() ?? "")) return "Adresse email invalide.";
-  if (need(input.telephone) && !PHONE.test(normalizePhone(input.telephone ?? "")))
-    return "Numéro de téléphone algérien invalide (ex. 0550 12 34 56).";
-  if (need(input.wilaya) && !input.wilaya?.trim()) return "La wilaya d'exercice est obligatoire.";
+  if (need(input.nom) && !input.nom?.trim()) return t("val.nom");
+  if (need(input.prenom) && !input.prenom?.trim()) return t("val.prenom");
+  if (need(input.email) && !EMAIL.test(input.email?.trim() ?? "")) return t("val.email");
+  if (need(input.telephone) && !PHONE.test(normalizePhone(input.telephone ?? ""))) return t("val.phone");
+  if (need(input.wilaya) && !input.wilaya?.trim()) return t("val.wilaya");
   if (need(input.institution_type) && !INSTITUTION_TYPES.includes(input.institution_type as InstitutionType))
-    return "Type d'institution invalide.";
-  if (input.institution_type === "AUTRE" && !input.institution_other_details?.trim())
-    return "Précisez le type d'établissement pour « Autre ».";
-  if (input.password !== undefined && input.password !== "" && input.password.length < 8)
-    return "Le mot de passe doit contenir au moins 8 caractères.";
+    return t("val.institution");
+  if (input.institution_type === "AUTRE" && !input.institution_other_details?.trim()) return t("val.autre");
+  if (input.password !== undefined && input.password !== "" && input.password.length < 8) return t("val.password");
   return null;
 }

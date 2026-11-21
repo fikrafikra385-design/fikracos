@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Eye, EyeOff, MailCheck } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
-import { INSTITUTION_LABELS, INSTITUTION_TYPES, type InstitutionType } from "@/lib/types";
-import { WILAYAS, wilayaLabel } from "@/lib/data/wilayas";
+import { INSTITUTION_TYPES, type InstitutionType } from "@/lib/types";
+import { useI18n } from "@/components/i18n-provider";
+import { WILAYAS, wilayaDisplay, wilayaLabel } from "@/lib/data/wilayas";
 import { normalizePhone, validateProfile } from "@/lib/validation";
 import { InstitutionGlyph } from "@/components/graphics/institution-glyph";
 
@@ -36,6 +37,7 @@ const INITIAL: FormState = {
 };
 
 export function RegisterForm() {
+  const { t, lang } = useI18n();
   const [form, setForm] = useState<FormState>(INITIAL);
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -47,13 +49,13 @@ export function RegisterForm() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    const invalid = validateProfile(form) ?? (form.password.length < 8 ? "Le mot de passe doit contenir au moins 8 caractères." : null);
+    const invalid = validateProfile(form, false, lang) ?? (form.password.length < 8 ? t("val.password") : null);
     if (invalid) {
       setError(invalid);
       return;
     }
     if (!isSupabaseConfigured()) {
-      setError("Configuration Supabase manquante sur ce déploiement.");
+      setError(t("login.errConfig"));
       return;
     }
 
@@ -81,12 +83,12 @@ export function RegisterForm() {
     setLoading(false);
 
     if (signUpError) {
-      setError(/already/i.test(signUpError.message) ? "Un compte existe déjà avec cet email." : signUpError.message);
+      setError(/already/i.test(signUpError.message) ? t("reg.exists") : signUpError.message);
       return;
     }
     // Supabase returns a user with no identities when the email is already taken.
     if (data.user && data.user.identities?.length === 0) {
-      setError("Un compte existe déjà avec cet email.");
+      setError(t("reg.exists"));
       return;
     }
     setSentTo(email);
@@ -96,13 +98,10 @@ export function RegisterForm() {
     return (
       <div className="b2b-sent">
         <MailCheck size={28} strokeWidth={1.4} />
-        <h2>Confirmez votre adresse</h2>
-        <p>
-          Un lien de confirmation a été envoyé à <strong>{sentTo}</strong>. Votre espace pro s’active dès que vous
-          cliquez dessus.
-        </p>
+        <h2>{t("reg.sentTitle")}</h2>
+        <p>{t("reg.sentText", { email: sentTo })}</p>
         <Link className="pf-text-link" href="/">
-          Revenir au catalogue
+          {t("reg.back")}
         </Link>
       </div>
     );
@@ -111,7 +110,7 @@ export function RegisterForm() {
   return (
     <form onSubmit={onSubmit} className="b2b-form" noValidate>
       <fieldset className="b2b-institutions">
-        <legend>Type d’institution</legend>
+        <legend>{t("reg.institution")}</legend>
         <div>
           {INSTITUTION_TYPES.map((type) => (
             <label key={type} className={form.institution_type === type ? "is-active" : ""}>
@@ -123,7 +122,7 @@ export function RegisterForm() {
                 onChange={() => set("institution_type", type)}
               />
               <InstitutionGlyph type={type} />
-              <span>{INSTITUTION_LABELS[type]}</span>
+              <span>{t(`inst.${type}` as const)}</span>
             </label>
           ))}
         </div>
@@ -131,39 +130,39 @@ export function RegisterForm() {
 
       {form.institution_type === "AUTRE" && (
         <label className="b2b-field">
-          <span>Précisez l’établissement *</span>
+          <span>{t("reg.otherDetails")}</span>
           <input
             value={form.institution_other_details}
             onChange={(e) => set("institution_other_details", e.target.value)}
-            placeholder="Clinique, laboratoire d’analyses, centre de soins…"
+            placeholder={t("reg.otherPlaceholder")}
           />
         </label>
       )}
 
       <div className="b2b-grid-2">
         <label className="b2b-field">
-          <span>Nom *</span>
+          <span>{t("reg.nom")}</span>
           <input autoComplete="family-name" value={form.nom} onChange={(e) => set("nom", e.target.value)} />
         </label>
         <label className="b2b-field">
-          <span>Prénom *</span>
+          <span>{t("reg.prenom")}</span>
           <input autoComplete="given-name" value={form.prenom} onChange={(e) => set("prenom", e.target.value)} />
         </label>
       </div>
 
       <label className="b2b-field">
-        <span>Nom de l’établissement</span>
+        <span>{t("reg.etab")}</span>
         <input
           autoComplete="organization"
           value={form.nom_etablissement}
           onChange={(e) => set("nom_etablissement", e.target.value)}
-          placeholder="Pharmacie El Amel"
+          placeholder={t("reg.etabPlaceholder")}
         />
       </label>
 
       <div className="b2b-grid-2">
         <label className="b2b-field">
-          <span>Téléphone *</span>
+          <span>{t("reg.tel")}</span>
           <input
             type="tel"
             autoComplete="tel"
@@ -171,15 +170,16 @@ export function RegisterForm() {
             value={form.telephone}
             onChange={(e) => set("telephone", e.target.value)}
             placeholder="0550 12 34 56"
+            dir="ltr"
           />
         </label>
         <label className="b2b-field">
-          <span>Wilaya d’exercice *</span>
+          <span>{t("reg.wilaya")}</span>
           <select value={form.wilaya} onChange={(e) => set("wilaya", e.target.value)}>
-            <option value="">Choisir…</option>
+            <option value="">{t("reg.choose")}</option>
             {WILAYAS.map((w) => (
               <option key={w.code} value={wilayaLabel(w)}>
-                {wilayaLabel(w)}
+                {wilayaDisplay(w, lang)}
               </option>
             ))}
           </select>
@@ -187,12 +187,12 @@ export function RegisterForm() {
       </div>
 
       <label className="b2b-field">
-        <span>Email professionnel *</span>
-        <input type="email" autoComplete="email" value={form.email} onChange={(e) => set("email", e.target.value)} />
+        <span>{t("reg.email")}</span>
+        <input type="email" dir="ltr" autoComplete="email" value={form.email} onChange={(e) => set("email", e.target.value)} />
       </label>
 
       <label className="b2b-field">
-        <span>Mot de passe * (8 caractères minimum)</span>
+        <span>{t("reg.password")}</span>
         <div className="b2b-input-affix">
           <input
             type={show ? "text" : "password"}
@@ -200,7 +200,7 @@ export function RegisterForm() {
             value={form.password}
             onChange={(e) => set("password", e.target.value)}
           />
-          <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Masquer" : "Afficher"}>
+          <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? t("login.hide") : t("login.show")}>
             {show ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
         </div>
@@ -209,11 +209,11 @@ export function RegisterForm() {
       {error && <p className="b2b-error" role="alert">{error}</p>}
 
       <button type="submit" className="pf-button b2b-submit" disabled={loading}>
-        {loading ? "Création du compte…" : "Créer mon compte professionnel"} <ArrowUpRight size={17} />
+        {loading ? t("reg.submitting") : t("reg.submit")} <ArrowUpRight size={17} className="b2b-flip" />
       </button>
 
       <p className="b2b-switch">
-        Déjà inscrit ? <Link href="/auth/login">Connexion</Link>
+        {t("reg.already")} <Link href="/auth/login">{t("reg.login")}</Link>
       </p>
     </form>
   );

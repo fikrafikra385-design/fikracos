@@ -10,12 +10,14 @@ import { trackMetaEvent } from "@/lib/meta/pixel";
 import { useUI } from "@/lib/store/ui";
 import type { ProductB2B } from "@/lib/types";
 import { WhatsAppIcon } from "./whatsapp-icon";
+import { useI18n } from "@/components/i18n-provider";
 
 export function ProductDialog() {
   const activeId = useUI((s) => s.activeProductId);
   const summary = useUI((s) => s.activePreview);
   const openProduct = useUI((s) => s.openProduct);
   const { orderOnWhatsApp, messageFor, profile, session } = useParacos();
+  const { t, lang } = useI18n();
   const [details, setDetails] = useState<ProductB2B | null>(null);
   const [imageIndex, setImageIndex] = useState(0);
 
@@ -63,7 +65,7 @@ export function ProductDialog() {
                       type="button"
                       className={i === imageIndex ? "is-active" : ""}
                       onClick={() => setImageIndex(i)}
-                      aria-label={`Image ${i + 1}`}
+                      aria-label={t("sheet.image", { n: i + 1 })}
                     >
                       <Image src={src} alt="" fill sizes="64px" />
                     </button>
@@ -72,18 +74,18 @@ export function ProductDialog() {
               )}
               <ul className="b2b-dialog-assurances">
                 <li>
-                  <ShieldCheck size={15} /> Produit issu de circuits officiels
+                  <ShieldCheck size={15} /> {t("sheet.origin")}
                 </li>
                 <li>
-                  <PackageCheck size={15} /> {product.packaging || "Conditionnement de gros confirmé sur devis"}
+                  <PackageCheck size={15} /> {product.packaging || t("sheet.packDefault")}
                 </li>
               </ul>
             </div>
 
             <div className="b2b-dialog-body">
               <div className="b2b-card-meta">
-                <span>{product.brand || "Laboratoire"}</span>
-                <code>Réf. {product.sku}</code>
+                <span>{product.brand || t("sheet.lab")}</span>
+                <code dir="ltr">{t("sheet.ref")} {product.sku}</code>
               </div>
               <DialogTitle className="b2b-dialog-title">{product.name}</DialogTitle>
               <DialogDescription className="b2b-dialog-cat">{product.category_name}</DialogDescription>
@@ -94,19 +96,19 @@ export function ProductDialog() {
                 {product.long_description && <p className="is-muted">{product.long_description}</p>}
                 {product.ingredients && (
                   <p>
-                    <strong>Composition</strong>
+                    <strong>{t("sheet.composition")}</strong>
                     {product.ingredients}
                   </p>
                 )}
                 {product.usage && (
                   <p>
-                    <strong>Conseils d’utilisation</strong>
+                    <strong>{t("sheet.usage")}</strong>
                     {product.usage}
                   </p>
                 )}
                 {product.barcode && (
                   <p className="is-muted">
-                    <strong>Code-barres</strong>
+                    <strong>{t("sheet.barcode")}</strong>
                     {product.barcode}
                   </p>
                 )}
@@ -116,23 +118,24 @@ export function ProductDialog() {
                 <span>
                   {profile ? (
                     <>
-                      <BadgeCheck size={14} /> Message envoyé avec vos coordonnées pro
+                      <BadgeCheck size={14} /> {t("sheet.msgPro")}
                     </>
                   ) : (
-                    "Message envoyé"
+                    t("sheet.msg")
                   )}
                 </span>
-                <pre>{messageFor(product)}</pre>
+                <pre dir="ltr" lang="fr">{messageFor(product)}</pre>
+                {lang === "ar" && <small className="b2b-msg-note">{t("sheet.msgNote")}</small>}
               </div>
 
               <button type="button" className="b2b-wa is-large" onClick={() => orderOnWhatsApp(product)}>
                 <WhatsAppIcon className="size-5" />
-                Commander en gros via WhatsApp
+                {t("sheet.order")}
               </button>
               {!session && (
                 <p className="b2b-dialog-hint">
-                  <Link href="/auth/register">Créez un compte pro</Link> pour joindre automatiquement votre établissement à la
-                  demande.
+                  <Link href="/auth/register">{t("sheet.hintLink")}</Link>
+                  {t("sheet.hintRest")}
                 </p>
               )}
             </div>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useI18n } from "@/components/i18n-provider";
 
 export interface ShowcaseItem {
   id: string;
@@ -103,6 +104,8 @@ function Barcode({ seed }: { seed: string }) {
  */
 export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; paused: boolean }) {
   const reduce = useReducedMotion();
+  const { t, lang } = useI18n();
+  const rtl = lang === "ar";
   const [index, setIndex] = useState(0);
   const current = items[index % Math.max(items.length, 1)] ?? null;
 
@@ -118,9 +121,9 @@ export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; pause
   const short = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
   return (
-    <div className="b2b-showcase">
+    <div className="b2b-showcase" dir="ltr">
       <svg className="b2b-pallet" viewBox="0 70 640 554" fill="none" role="img" aria-labelledby="pallet-title">
-        <title id="pallet-title">Palette de cartons Paracos étiquetés par référence, sans prix ni numéro de lot</title>
+        <title id="pallet-title">{t("pallet.title")}</title>
         <defs>
           <pattern id="pallet-grid" width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M24 0H0V24" stroke={INK} strokeOpacity=".05" strokeWidth=".8" />
@@ -266,15 +269,18 @@ export function PalletShowcase({ items, paused }: { items: ShowcaseItem[]; pause
             transition={{ delay: 1.5, duration: 0.7, ease: EASE }}
           />
           <circle cx={iso(lx, ly - 104, lz - 34)[0]} cy={iso(lx, ly - 104, lz - 34)[1]} r="2.2" fill={INK} />
-          <text x="514" y="314" fill={INK} fontSize="9" fontWeight="600">
-            Étiquette Paracos
-          </text>
-          <text x="514" y="328" fill="#697c94" fontSize="8">
-            Réf. · marque · désignation
-          </text>
-          <text x="514" y="340" fill="#697c94" fontSize="8">
-            Ni prix public, ni n° de lot
-          </text>
+          {/* Arabic callout is right-aligned on the canvas edge so it never runs into the stack. */}
+          <g direction={rtl ? "rtl" : "ltr"} textAnchor="start">
+            <text x={rtl ? 636 : 514} y="314" fill={INK} fontSize={rtl ? 10 : 9} fontWeight="600">
+              {t("pallet.callout1")}
+            </text>
+            <text x={rtl ? 636 : 514} y="328" fill="#697c94" fontSize={rtl ? 9 : 8}>
+              {t("pallet.callout2")}
+            </text>
+            <text x={rtl ? 636 : 514} y="341" fill="#697c94" fontSize={rtl ? 9 : 8}>
+              {t("pallet.callout3")}
+            </text>
+          </g>
         </motion.g>
 
         {/* Dimension line along the front edge */}

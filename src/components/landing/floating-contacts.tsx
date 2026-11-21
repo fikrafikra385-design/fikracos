@@ -6,6 +6,7 @@ import { useParacos } from "@/components/paracos-provider";
 import { trackMetaEvent } from "@/lib/meta/pixel";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./whatsapp-icon";
+import { useI18n } from "@/components/i18n-provider";
 
 const HIDDEN = ["/admin", "/auth", "/compte"];
 
@@ -16,18 +17,19 @@ const HIDDEN = ["/admin", "/auth", "/compte"];
 export function FloatingContacts() {
   const pathname = usePathname();
   const { settings } = useParacos();
+  const { t } = useI18n();
   const hidden = HIDDEN.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const phone = settings.whatsapp_phone_number;
   if (hidden || (!phone && !settings.instagram_url && !settings.facebook_url)) return null;
 
   return (
-    <aside className="pf-floating-social" aria-label="Paracos sur les réseaux">
+    <aside className="pf-floating-social" aria-label={t("float.aria")}>
       {settings.instagram_url && (
         <a
           href={settings.instagram_url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Instagram Paracos"
+          aria-label={t("float.instagram")}
           className="pf-social-small"
           onClick={() => trackMetaEvent("Contact", { channel: "instagram" })}
         >
@@ -39,7 +41,7 @@ export function FloatingContacts() {
           href={settings.facebook_url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Facebook Paracos"
+          aria-label={t("float.facebook")}
           className="pf-social-small"
           onClick={() => trackMetaEvent("Contact", { channel: "facebook" })}
         >
@@ -52,7 +54,7 @@ export function FloatingContacts() {
           target="_blank"
           rel="noopener noreferrer"
           className="pf-whatsapp"
-          aria-label="WhatsApp commercial Paracos"
+          aria-label={t("float.whatsapp")}
           onClick={() => trackMetaEvent("Contact", { channel: "whatsapp", content_name: "Bouton flottant" })}
         >
           <WhatsAppIcon className="size-5" />

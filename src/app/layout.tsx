@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Geist, Fraunces } from "next/font/google";
+import { Geist, Fraunces, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import "./b2b.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ParacosProvider } from "@/components/paracos-provider";
+import { I18nProvider } from "@/components/i18n-provider";
 import { MetaPixel } from "@/components/meta-pixel";
 import { FloatingContacts } from "@/components/landing/floating-contacts";
 import { getSession } from "@/lib/auth";
 import { getSettings } from "@/lib/catalog";
+import { dirOf } from "@/lib/i18n/config";
+import { getLang } from "@/lib/i18n/server";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const fraunces = Fraunces({
@@ -18,34 +21,48 @@ const fraunces = Fraunces({
   display: "swap",
   axes: ["SOFT", "WONK", "opsz"],
 });
+const notoArabic = Noto_Sans_Arabic({ variable: "--font-arabic", subsets: ["arabic"], display: "swap" });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://paracos.dz"),
-  title: "Paracos — Grossiste parapharmaceutique & médical en Algérie",
-  description:
-    "Plateforme réservée aux professionnels de santé : pharmacies, médecins, chirurgiens-dentistes et parapharmacies. Catalogue de gros sans prix publics, devis et commande via WhatsApp, livraison 58 wilayas.",
-  openGraph: {
-    title: "Paracos — Grossiste parapharmaceutique & médical",
-    description: "Catalogue B2B pour professionnels de santé en Algérie. Devis de gros sur WhatsApp.",
-    type: "website",
-    locale: "fr_DZ",
+const META = {
+  fr: {
+    title: "Paracos — Grossiste parapharmaceutique & médical en Algérie",
+    description:
+      "Plateforme réservée aux professionnels de santé : pharmacies, médecins, chirurgiens-dentistes, parapharmacies et laboratoires. Catalogue de gros sans prix publics, devis et commande via WhatsApp, livraison 58 wilayas.",
   },
-  icons: { icon: [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png" }], apple: [{ url: "/icon.png" }] },
+  ar: {
+    title: "باراكوس — موزّع بالجملة للمواد شبه الصيدلانية والطبية في الجزائر",
+    description:
+      "منصّة مخصّصة لمهنيي الصحة: الصيدليات والأطباء وجرّاحو الأسنان وشبه الصيدليات والمخابر. كتالوج بالجملة دون أسعار للعموم، عروض أسعار وطلبات عبر واتساب، توصيل إلى 58 ولاية.",
+  },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  const meta = META[lang];
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://paracos.vercel.app"),
+    title: meta.title,
+    description: meta.description,
+    openGraph: { title: meta.title, description: meta.description, type: "website", locale: lang === "ar" ? "ar_DZ" : "fr_DZ" },
+    icons: { icon: [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png" }], apple: [{ url: "/icon.png" }] },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#073570", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [session, settings] = await Promise.all([getSession(), getSettings()]);
+  const [session, settings, lang] = await Promise.all([getSession(), getSettings(), getLang()]);
 
   return (
-    <html lang="fr" suppressHydrationWarning data-scroll-behavior="smooth">
-      <body className={`${geistSans.variable} ${fraunces.variable} antialiased`}>
+    <html lang={lang} dir={dirOf(lang)} suppressHydrationWarning data-scroll-behavior="smooth">
+      <body className={`${geistSans.variable} ${fraunces.variable} ${notoArabic.variable} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
-          <ParacosProvider session={session} settings={settings}>
-            {children}
-            <FloatingContacts />
-          </ParacosProvider>
+          <I18nProvider initialLang={lang}>
+            <ParacosProvider session={session} settings={settings}>
+              {children}
+              <FloatingContacts />
+            </ParacosProvider>
+          </I18nProvider>
           <Suspense fallback={null}>
             <MetaPixel pixelId={settings.meta_pixel_id} />
           </Suspense>

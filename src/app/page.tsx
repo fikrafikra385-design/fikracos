@@ -11,9 +11,11 @@ import { Footer } from "@/components/landing/footer";
 import { ProductDialog } from "@/components/landing/product-dialog";
 import { catalogStats, deriveCategories, getBrands, getCatalog } from "@/lib/catalog";
 import { brandOptions, filterCatalog } from "@/lib/catalog-query";
+import { getT } from "@/lib/i18n/server";
 import type { BrandItem, ProductB2B } from "@/lib/types";
 
 export default async function HomePage() {
+  const { t } = await getT();
   const [products, brands]: [ProductB2B[], BrandItem[]] = await Promise.all([
     getCatalog().catch((err): ProductB2B[] => {
       console.error("[paracos] catalogue indisponible :", err instanceof Error ? err.message : err);
@@ -57,7 +59,7 @@ export default async function HomePage() {
         <Catalog initial={firstPage} totalProducts={products.length} categories={categories} brands={labs} />
         <Process />
         <WhatsAppDemo product={demoProduct ? { name: demoProduct.name, sku: demoProduct.sku } : null} />
-        <BrandWall brands={brands} fallback={fallbackBrands} />
+        <BrandWall brands={brands} fallback={fallbackBrands} t={t} />
         <Faq />
       </main>
       <Footer />

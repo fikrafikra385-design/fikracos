@@ -4,11 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { useI18n } from "@/components/i18n-provider";
+import type { Translate } from "@/lib/i18n/dictionary";
 
-function translateAuthError(message: string) {
-  if (/banned/i.test(message)) return "Ce compte est suspendu. Contactez le service commercial.";
-  if (/Email not confirmed/i.test(message)) return "Email non confirmé. Ouvrez le lien reçu par email.";
-  if (/Invalid login credentials/i.test(message)) return "Email ou mot de passe incorrect.";
+function translateAuthError(message: string, t: Translate) {
+  if (/banned/i.test(message)) return t("login.errSuspended");
+  if (/Email not confirmed/i.test(message)) return t("login.errUnconfirmed");
+  if (/Invalid login credentials/i.test(message)) return t("login.errInvalid");
   return message;
 }
 
@@ -19,6 +21,7 @@ export function LoginForm({
   next: string | null;
   notice: { tone: "ok" | "error"; text: string } | null;
 }) {
+  const { t } = useI18n();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -30,7 +33,7 @@ export function LoginForm({
     e.preventDefault();
     setError(null);
     if (!isSupabaseConfigured()) {
-      setError("Configuration Supabase manquante sur ce déploiement.");
+      setError(t("login.errConfig"));
       return;
     }
     setLoading(true);
@@ -38,7 +41,7 @@ export function LoginForm({
     const { data, error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     if (authError || !data.user) {
       setLoading(false);
-      setError(translateAuthError(authError?.message ?? "Connexion impossible"));
+      setError(translateAuthError(authError?.message ?? t("login.errFailed"), t));
       return;
     }
 
@@ -50,7 +53,7 @@ export function LoginForm({
     if (profile && !profile.is_active) {
       await supabase.auth.signOut();
       setLoading(false);
-      setError("Ce compte est suspendu. Contactez le service commercial.");
+      setError(t("login.errSuspended"));
       return;
     }
 
@@ -61,7 +64,7 @@ export function LoginForm({
   async function onReset() {
     setError(null);
     if (!email.trim()) {
-      setError("Saisissez votre email pour recevoir le lien de réinitialisation.");
+      setError(t("login.errResetEmail"));
       return;
     }
     const { error: resetError } = await createClient().auth.resetPasswordForEmail(email.trim(), {
@@ -76,7 +79,7 @@ export function LoginForm({
       {notice && <p className={notice.tone === "ok" ? "b2b-notice" : "b2b-error"}>{notice.text}</p>}
 
       <label className="b2b-field">
-        <span>Email professionnel</span>
+        <span>{t("login.email")}</span>
         <input
           type="email"
           autoComplete="email"
@@ -84,11 +87,12 @@ export function LoginForm({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="contact@pharmacie.dz"
+          dir="ltr"
         />
       </label>
 
       <label className="b2b-field">
-        <span>Mot de passe</span>
+        <span>{t("login.password")}</span>
         <div className="b2b-input-affix">
           <input
             type={show ? "text" : "password"}
@@ -97,7 +101,7 @@ export function LoginForm({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Masquer" : "Afficher"}>
+          <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? t("login.hide") : t("login.show")}>
             {show ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
         </div>
@@ -105,19 +109,19 @@ export function LoginForm({
 
       <div className="b2b-form-row">
         <button type="button" className="b2b-link" onClick={onReset}>
-          Mot de passe oublié
+          {t("login.forgot")}
         </button>
-        {resetSent && <span className="b2b-hint">Lien envoyé.</span>}
+        {resetSent && <span className="b2b-hint">{t("login.resetSent")}</span>}
       </div>
 
       {error && <p className="b2b-error" role="alert">{error}</p>}
 
       <button type="submit" className="pf-button b2b-submit" disabled={loading}>
-        {loading ? "Connexion…" : "Se connecter"} <ArrowUpRight size={17} />
+        {loading ? t("login.submitting") : t("login.submit")} <ArrowUpRight size={17} className="b2b-flip" />
       </button>
 
       <p className="b2b-switch">
-        Pas encore de compte ? <Link href="/auth/register">Inscription professionnelle</Link>
+        {t("login.noAccount")} <Link href="/auth/register">{t("login.registerLink")}</Link>
       </p>
     </form>
   );

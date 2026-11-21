@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { SupplyMark } from "@/components/graphics/supply-mark";
+import { getT } from "@/lib/i18n/server";
 
 /** Split layout shared by login and register: brand panel left, form right. */
-export function AuthShell({
+export async function AuthShell({
   eyebrow,
   title,
   lead,
@@ -14,6 +15,7 @@ export function AuthShell({
   lead: string;
   children: React.ReactNode;
 }) {
+  const { t } = await getT();
   return (
     <div className="b2b-auth">
       <aside className="b2b-auth-aside" aria-hidden="true">
@@ -24,15 +26,15 @@ export function AuthShell({
           <SupplyMark />
         </div>
         <ul className="b2b-auth-points">
-          <li>Catalogue complet ParaFikra, sans prix publics</li>
-          <li>Demandes WhatsApp pré-remplies avec vos coordonnées</li>
-          <li>Devis de gros traité par un commercial dédié</li>
+          <li>{t("auth.point1")}</li>
+          <li>{t("auth.point2")}</li>
+          <li>{t("auth.point3")}</li>
         </ul>
       </aside>
 
       <main className="b2b-auth-main">
         <Link href="/" className="b2b-back">
-          <ArrowLeft size={15} /> Retour au catalogue
+          <ArrowLeft size={15} className="b2b-flip" /> {t("auth.back")}
         </Link>
         <div className="b2b-auth-card">
           <span className="pf-eyebrow">

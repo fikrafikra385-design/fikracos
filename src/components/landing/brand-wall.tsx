@@ -1,8 +1,9 @@
 import Image from "next/image";
 import type { BrandItem } from "@/lib/types";
+import type { Translate } from "@/lib/i18n/dictionary";
 
 /** Partner laboratories from ParaFikra's "Brand" table, as a two-row marquee. */
-export function BrandWall({ brands, fallback }: { brands: BrandItem[]; fallback: string[] }) {
+export function BrandWall({ brands, fallback, t }: { brands: BrandItem[]; fallback: string[]; t: Translate }) {
   const items: BrandItem[] = brands.length
     ? brands
     : fallback.map((name) => ({ id: name, name, slug: name, logo: null }));
@@ -15,14 +16,14 @@ export function BrandWall({ brands, fallback }: { brands: BrandItem[]; fallback:
     <section id="laboratoires" className="b2b-brands" aria-labelledby="brands-title">
       <div className="b2b-container b2b-brands-head">
         <span className="pf-eyebrow">
-          <span /> LABORATOIRES DISTRIBUÉS
+          <span /> {t("brands.eyebrow")}
         </span>
         <h2 id="brands-title">
-          Les marques que vos patients <em>demandent déjà.</em>
+          {t("brands.title")} <em>{t("brands.accent")}</em>
         </h2>
       </div>
       {rows.map((row, r) => (
-        <div key={r} className={`b2b-marquee ${r === 1 ? "is-reverse" : ""}`}>
+        <div key={r} className={`b2b-marquee ${r === 1 ? "is-reverse" : ""}`} dir="ltr">
           <div className="b2b-marquee-track">
             {[...row, ...row].map((brand, i) => (
               <span key={`${brand.id}-${i}`} className="b2b-brand" aria-hidden={i >= row.length}>

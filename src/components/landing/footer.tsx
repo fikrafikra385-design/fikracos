@@ -6,9 +6,11 @@ import { useParacos } from "@/components/paracos-provider";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackMetaEvent } from "@/lib/meta/pixel";
 import { WhatsAppIcon } from "./whatsapp-icon";
+import { useI18n } from "@/components/i18n-provider";
 
 export function Footer() {
   const { settings, session } = useParacos();
+  const { t } = useI18n();
   const onContact = () => trackMetaEvent("Contact", { content_name: "WhatsApp commercial", channel: "whatsapp" });
   const general = buildWhatsAppUrl(
     settings.whatsapp_phone_number,
@@ -20,24 +22,24 @@ export function Footer() {
       <div className="pf-footer-top">
         <div>
           <span className="pf-eyebrow b2b-eyebrow-light">
-            <span /> SERVICE COMMERCIAL DE GROS
+            <span /> {t("footer.eyebrow")}
           </span>
           <h2>
-            Une référence à chiffrer ?
+            {t("footer.title")}
             <br />
-            <em>Écrivez-nous.</em>
-            <a href={general} target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp" onClick={onContact}>
-              <ArrowUpRight />
+            <em>{t("footer.accent")}</em>
+            <a href={general} target="_blank" rel="noopener noreferrer" aria-label={t("footer.writeAria")} onClick={onContact}>
+              <ArrowUpRight className="b2b-flip" />
             </a>
           </h2>
         </div>
         <div className="pf-footer-contact">
           <a href={general} target="_blank" rel="noopener noreferrer" onClick={onContact}>
-            <WhatsAppIcon className="size-6" /> WhatsApp commercial
+            <WhatsAppIcon className="size-6" /> {t("footer.whatsapp")}
           </a>
           {settings.commercial_phone && (
             <p>
-              <Phone size={13} className="inline" /> <a href={`tel:${settings.commercial_phone}`} onClick={() => trackMetaEvent("Contact", { channel: "phone" })}>{settings.commercial_phone}</a>
+              <Phone size={13} className="inline" /> <a href={`tel:${settings.commercial_phone}`} onClick={() => trackMetaEvent("Contact", { channel: "phone" })} dir="ltr">{settings.commercial_phone}</a>
             </p>
           )}
           {settings.commercial_email && (
@@ -48,7 +50,7 @@ export function Footer() {
           )}
           {!session && (
             <Link href="/auth/register" className="b2b-footer-register">
-              Ouvrir un compte professionnel <ArrowUpRight size={15} />
+              {t("footer.openAccount")} <ArrowUpRight size={15} className="b2b-flip" />
             </Link>
           )}
         </div>
@@ -56,12 +58,12 @@ export function Footer() {
 
       <div className="pf-footer-bottom">
         <img src="/logo.svg" alt="Paracos" width={126} height={40} className="b2b-logo" />
-        <nav className="b2b-footer-links" aria-label="Liens légaux">
-          <Link href="/mentions-legales">Mentions légales</Link>
-          <Link href="/confidentialite">Confidentialité</Link>
-          <Link href="/conditions">Conditions professionnelles</Link>
+        <nav className="b2b-footer-links" aria-label={t("footer.legalAria")}>
+          <Link href="/mentions-legales">{t("footer.legal")}</Link>
+          <Link href="/confidentialite">{t("footer.privacy")}</Link>
+          <Link href="/conditions">{t("footer.terms")}</Link>
         </nav>
-        <span>Catalogue synchronisé avec ParaFikra</span>
+        <span>{t("footer.synced")}</span>
         <span>© {new Date().getFullYear()} Paracos Algérie</span>
       </div>
     </footer>

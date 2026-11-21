@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import type { CatalogStats } from "@/lib/types";
+import { useI18n } from "@/components/i18n-provider";
 
 function Counter({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -28,14 +29,15 @@ function Counter({ value }: { value: number }) {
 
 /** Real figures from the shared catalog. Nothing here is invented. */
 export function StatsStrip({ stats }: { stats: CatalogStats }) {
+  const { t } = useI18n();
   const items = [
-    { value: stats.products, label: "Références disponibles", note: "Même catalogue que ParaFikra" },
-    { value: stats.brands, label: "Laboratoires & marques", note: "Circuits officiels" },
-    { value: stats.categories, label: "Rayons spécialisés", note: "Dermo, compléments, matériel" },
-    { value: 58, label: "Wilayas desservies", note: "Livraison au carton" },
+    { value: stats.products, label: t("stats.products"), note: t("stats.productsNote") },
+    { value: stats.brands, label: t("stats.brands"), note: t("stats.brandsNote") },
+    { value: stats.categories, label: t("stats.categories"), note: t("stats.categoriesNote") },
+    { value: 58, label: t("stats.wilayas"), note: t("stats.wilayasNote") },
   ];
   return (
-    <section className="b2b-stats" aria-label="Le catalogue en chiffres">
+    <section className="b2b-stats" aria-label={t("stats.aria")}>
       {items.map((item) => (
         <div key={item.label}>
           <strong>

@@ -95,7 +95,7 @@ export function AdminDashboard({ adminEmail, adminName }: { adminEmail: string; 
   };
 
   return (
-    <div className="pf-admin">
+    <div className="pf-admin" dir="ltr" lang="fr">
       <aside className="pf-admin-sidebar">
         <Brand onNavigate={() => setView("stats")} />
         <NavList view={view} setView={setView} />

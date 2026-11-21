@@ -6,44 +6,26 @@ import { ArrowUpRight } from "lucide-react";
 import { InstitutionGlyph } from "@/components/graphics/institution-glyph";
 import { SectionHeading } from "./section-heading";
 import type { InstitutionType } from "@/lib/types";
+import { useI18n } from "@/components/i18n-provider";
 
-const AUDIENCES: Array<{ type: InstitutionType; title: string; text: string; needs: string[] }> = [
-  {
-    type: "PHARMACIE",
-    title: "Pharmacies d’officine",
-    text: "Réassort dermocosmétique et compléments au carton, sans passer par plusieurs dépositaires.",
-    needs: ["Dermocosmétique", "Compléments", "Puériculture"],
-  },
-  {
-    type: "MEDECIN",
-    title: "Médecins & cabinets",
-    text: "Consommables, dispositifs médicaux et produits conseillés à vos patients, livrés au cabinet.",
-    needs: ["Dispositifs médicaux", "Hygiène", "Soins"],
-  },
-  {
-    type: "MEDECIN_DENTISTE",
-    title: "Chirurgiens-dentistes",
-    text: "Hygiène bucco-dentaire, désinfection et petit matériel pour le fauteuil et la revente.",
-    needs: ["Bucco-dentaire", "Désinfection", "Matériel"],
-  },
-  {
-    type: "PARAPHARMACIE",
-    title: "Parapharmacies",
-    text: "Les gammes des grands laboratoires en volume, avec les fiches produits pour vos rayons.",
-    needs: ["Grandes marques", "Volumes", "Fiches produits"],
-  },
+const AUDIENCES: Array<{ type: InstitutionType; key: "pharma" | "med" | "dent" | "para" }> = [
+  { type: "PHARMACIE", key: "pharma" },
+  { type: "MEDECIN", key: "med" },
+  { type: "MEDECIN_DENTISTE", key: "dent" },
+  { type: "PARAPHARMACIE", key: "para" },
 ];
 
 export function Audience() {
   const reduce = useReducedMotion();
+  const { t } = useI18n();
   return (
     <section id="rayons" className="b2b-section b2b-audience">
       <div className="b2b-container">
         <SectionHeading
-          eyebrow="POUR QUI"
-          title="Un seul fournisseur pour"
-          accent="chaque profession de santé."
-          lead="Paracos est réservé aux professionnels. Le compte pro identifie votre établissement : le commercial sait à qui il répond avant même d’ouvrir la conversation."
+          eyebrow={t("aud.eyebrow")}
+          title={t("aud.title")}
+          accent={t("aud.accent")}
+          lead={t("aud.lead")}
         />
         <div className="b2b-audience-grid">
           {AUDIENCES.map((a, i) => (
@@ -59,10 +41,10 @@ export function Audience() {
                 <InstitutionGlyph type={a.type} size={44} />
               </div>
               <span className="b2b-audience-index">0{i + 1}</span>
-              <h3>{a.title}</h3>
-              <p>{a.text}</p>
+              <h3>{t(`aud.${a.key}Title` as const)}</h3>
+              <p>{t(`aud.${a.key}Text` as const)}</p>
               <ul>
-                {a.needs.map((n) => (
+                {t(`aud.${a.key}Needs` as const).split("|").map((n) => (
                   <li key={n}>{n}</li>
                 ))}
               </ul>
@@ -70,9 +52,9 @@ export function Audience() {
           ))}
         </div>
         <p className="b2b-audience-other">
-          Laboratoires : choisissez « Laboratoire » à l’inscription. Clinique ou centre de soins : « Autre ».{" "}
+          {t("aud.other")}{" "}
           <Link href="/auth/register">
-            Créer un compte <ArrowUpRight size={13} />
+            {t("aud.create")} <ArrowUpRight size={13} className="b2b-flip" />
           </Link>
         </p>
       </div>

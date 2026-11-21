@@ -7,6 +7,7 @@ import { ArrowUpRight, Check, CheckCheck } from "lucide-react";
 import { useParacos } from "@/components/paracos-provider";
 import type { ProductB2B, UserProfile } from "@/lib/types";
 import { SectionHeading } from "./section-heading";
+import { useI18n } from "@/components/i18n-provider";
 
 /** Illustration only: clearly labelled as an example in the UI. */
 const EXAMPLE_PROFILE: UserProfile = {
@@ -28,6 +29,7 @@ const EXAMPLE_PROFILE: UserProfile = {
 export function WhatsAppDemo({ product }: { product: Pick<ProductB2B, "name" | "sku"> | null }) {
   const { messageFor, profile, session } = useParacos();
   const reduce = useReducedMotion();
+  const { t, lang } = useI18n();
   const [mode, setMode] = useState<"visitor" | "pro">("pro");
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: false, margin: "-120px" });
@@ -60,42 +62,42 @@ export function WhatsAppDemo({ product }: { product: Pick<ProductB2B, "name" | "
       <div className="b2b-container b2b-demo-grid">
         <div>
           <SectionHeading
-            eyebrow="LE MESSAGE QUI PART"
-            title="Le commercial reçoit"
-            accent="tout ce qu’il faut."
-            lead="Sans compte, la demande indique le produit et sa référence. Avec un compte pro confirmé, Paracos ajoute votre identité, votre établissement, votre téléphone et votre wilaya. Le devis arrive plus vite."
+            eyebrow={t("demo.eyebrow")}
+            title={t("demo.title")}
+            accent={t("demo.accent")}
+            lead={t("demo.lead")}
           />
-          <div className="b2b-demo-switch" role="tablist" aria-label="Type de demande">
+          <div className="b2b-demo-switch" role="tablist" aria-label={t("demo.tabs")}>
             <button type="button" role="tab" aria-selected={mode === "visitor"} onClick={() => setMode("visitor")}>
-              Visiteur
+              {t("demo.visitor")}
             </button>
             <button type="button" role="tab" aria-selected={mode === "pro"} onClick={() => setMode("pro")}>
-              Compte pro
+              {t("demo.pro")}
             </button>
             <motion.span
               className="b2b-demo-thumb"
-              animate={{ x: mode === "visitor" ? 0 : "100%" }}
+              animate={{ x: mode === "visitor" ? 0 : lang === "ar" ? "-100%" : "100%" }}
               transition={{ type: "spring", stiffness: 420, damping: 36 }}
             />
           </div>
           {!session && (
             <Link className="pf-button b2b-demo-cta" href="/auth/register">
-              Créer mon compte professionnel <ArrowUpRight size={18} />
+              {t("demo.cta")} <ArrowUpRight size={18} className="b2b-flip" />
             </Link>
           )}
         </div>
 
-        <div ref={ref} className="b2b-phone" aria-label="Aperçu du message WhatsApp">
+        <div ref={ref} className="b2b-phone" aria-label={t("demo.phoneAria")}>
           <div className="b2b-phone-top">
             <span className="b2b-phone-avatar">P</span>
             <div>
-              <strong>Paracos · Service commercial</strong>
-              <small>{done ? "en ligne" : "rédaction…"}</small>
+              <strong>{t("demo.service")}</strong>
+              <small>{done ? t("demo.online") : t("demo.typing")}</small>
             </div>
           </div>
           <div className="b2b-phone-chat">
-            <span className="b2b-phone-day">Aujourd’hui</span>
-            <div className="b2b-bubble">
+            <span className="b2b-phone-day">{t("demo.today")}</span>
+            <div className="b2b-bubble" dir="ltr" lang="fr">
               <pre>
                 {message.slice(0, typed)}
                 {!done && <span className="b2b-caret" aria-hidden="true" />}
@@ -104,10 +106,10 @@ export function WhatsAppDemo({ product }: { product: Pick<ProductB2B, "name" | "
                 {done ? <CheckCheck size={14} /> : <Check size={14} />}
               </span>
             </div>
-            {mode === "pro" && !profile && <p className="b2b-phone-note">Coordonnées d’exemple</p>}
+            {mode === "pro" && !profile && <p className="b2b-phone-note">{t("demo.example")}</p>}
           </div>
           <div className="b2b-phone-input">
-            <span>Message</span>
+            <span>{t("demo.input")}</span>
           </div>
         </div>
       </div>

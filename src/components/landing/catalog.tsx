@@ -9,6 +9,7 @@ import { CATALOG_PAGE_SIZE, type CatalogPage } from "@/lib/catalog-query";
 import type { CategoryB2B, ProductB2B } from "@/lib/types";
 import { ProductCard } from "./product-card";
 import { SectionHeading } from "./section-heading";
+import { useI18n } from "@/components/i18n-provider";
 
 /**
  * FR-01: instant filter by category, laboratory and text (name, laboratory,
@@ -27,6 +28,7 @@ export function Catalog({
   brands: Array<{ name: string; count: number }>;
 }) {
   const reduce = useReducedMotion();
+  const { t } = useI18n();
   const query = useUI((s) => s.searchQuery);
   const setQuery = useUI((s) => s.setSearchQuery);
   const category = useUI((s) => s.activeCategory);
@@ -59,7 +61,7 @@ export function Catalog({
     try {
       const res = await fetch(`/api/catalog?${params(offset)}`, { signal: controller.signal });
       const page = (await res.json()) as CatalogPage & { error?: string };
-      if (!res.ok) throw new Error(page.error ?? "Catalogue indisponible");
+      if (!res.ok) throw new Error(t("cat.unavailable"));
       setItems((prev) => (offset === 0 ? page.items : [...prev, ...page.items]));
       setTotal(page.total);
     } catch (err) {
@@ -105,31 +107,31 @@ export function Catalog({
       <div className="b2b-container">
         <div className="b2b-catalog-head">
           <SectionHeading
-            eyebrow="CATALOGUE PROFESSIONNEL"
-            title="Toutes les références,"
-            accent="sans prix public."
-            lead="Fiches issues du catalogue ParaFikra, mises à jour en continu. Les tarifs de gros et les disponibilités sont confirmés par le commercial."
+            eyebrow={t("cat.eyebrow")}
+            title={t("cat.title")}
+            accent={t("cat.accent")}
+            lead={t("cat.lead")}
           />
           <label className="b2b-catalog-search">
             <Search size={17} />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Nom, laboratoire ou SKU"
-              aria-label="Rechercher dans le catalogue"
+              placeholder={t("cat.searchPlaceholder")}
+              aria-label={t("cat.searchAria")}
             />
             {query && (
-              <button type="button" onClick={() => setQuery("")} aria-label="Effacer la recherche">
+              <button type="button" onClick={() => setQuery("")} aria-label={t("cat.clear")}>
                 <X size={15} />
               </button>
             )}
           </label>
         </div>
 
-        <div className="b2b-filters" role="toolbar" aria-label="Filtres du catalogue">
+        <div className="b2b-filters" role="toolbar" aria-label={t("cat.filtersAria")}>
           <div className="b2b-chips">
             <button type="button" className={!category ? "is-active" : ""} onClick={() => setCategory(null)}>
-              Tous <span>{totalProducts.toLocaleString("fr-DZ")}</span>
+              {t("cat.all")} <span>{totalProducts.toLocaleString("fr-DZ")}</span>
             </button>
             {categories.map((c) => (
               <button
@@ -145,8 +147,8 @@ export function Catalog({
           <div className="b2b-filter-side">
             <label className="b2b-select">
               <SlidersHorizontal size={14} />
-              <select value={brand} onChange={(e) => setBrand(e.target.value)} aria-label="Filtrer par laboratoire">
-                <option value="">Tous les laboratoires</option>
+              <select value={brand} onChange={(e) => setBrand(e.target.value)} aria-label={t("cat.labAria")}>
+                <option value="">{t("cat.allLabs")}</option>
                 {brands.map((b) => (
                   <option key={b.name} value={b.name}>
                     {b.name} ({b.count})
@@ -157,13 +159,13 @@ export function Catalog({
             <label className="b2b-toggle">
               <input type="checkbox" checked={onlyNew} onChange={(e) => setOnlyNew(e.target.checked)} />
               <span aria-hidden="true" />
-              Nouveautés
+              {t("cat.new")}
             </label>
           </div>
         </div>
 
         <p className={`b2b-results ${loading ? "is-loading" : ""}`} aria-live="polite">
-          {total.toLocaleString("fr-DZ")} référence{total > 1 ? "s" : ""}
+          {t(total > 1 ? "cat.resultMany" : "cat.resultOne", { n: total.toLocaleString("fr-DZ") })}
           {filtersActive && (
             <button
               type="button"
@@ -174,7 +176,7 @@ export function Catalog({
                 setOnlyNew(false);
               }}
             >
-              Réinitialiser les filtres
+              {t("cat.reset")}
             </button>
           )}
         </p>
@@ -204,8 +206,8 @@ export function Catalog({
                 <path d="M22 32v30l38 18V50M98 32v30L60 80" strokeOpacity=".6" />
                 <path d="M44 24l38 18" strokeOpacity=".3" />
               </svg>
-              <h3>Aucune référence ne correspond.</h3>
-              <p>Le produit n’est pas encore en ligne ? Demandez-le directement au service commercial.</p>
+              <h3>{t("cat.emptyTitle")}</h3>
+              <p>{t("cat.emptyText")}</p>
             </div>
           )
         )}
@@ -213,7 +215,7 @@ export function Catalog({
         {items.length < total && (
           <div className="b2b-more">
             <button type="button" className="pf-text-link" disabled={loading} onClick={() => void load(items.length)}>
-              {loading ? "Chargement…" : `Afficher ${Math.min(CATALOG_PAGE_SIZE, total - items.length)} références de plus`}
+              {loading ? t("cat.loading") : t("cat.more", { n: Math.min(CATALOG_PAGE_SIZE, total - items.length) })}
             </button>
             <span>
               {items.length.toLocaleString("fr-DZ")} / {total.toLocaleString("fr-DZ")}

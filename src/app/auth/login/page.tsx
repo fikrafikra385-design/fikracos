@@ -3,8 +3,12 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { LoginForm } from "@/components/auth/login-form";
 import { getSession, homeFor } from "@/lib/auth";
+import { getT } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "Connexion professionnelle — Paracos" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("login.meta") };
+}
 
 export default async function LoginPage({
   searchParams,
@@ -13,23 +17,23 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
   const next = params.next?.startsWith("/") && !params.next.startsWith("//") ? params.next : null;
-  const session = await getSession();
+  const [session, { t }] = await Promise.all([getSession(), getT()]);
   if (session && (session.profile || session.isAdmin)) redirect(next ?? homeFor(session));
 
   let notice: { tone: "ok" | "error"; text: string } | null = null;
-  if (params.confirmed) notice = { tone: "ok", text: "Email confirmé. Connectez-vous pour activer votre espace pro." };
-  if (params.registered) notice = { tone: "ok", text: "Compte créé. Ouvrez l'email de confirmation avant de vous connecter." };
-  if (params.error === "lien") notice = { tone: "error", text: "Lien de confirmation expiré ou déjà utilisé." };
+  if (params.confirmed) notice = { tone: "ok", text: t("login.noticeConfirmed") };
+  if (params.registered) notice = { tone: "ok", text: t("login.noticeRegistered") };
+  if (params.error === "lien") notice = { tone: "error", text: t("login.noticeLink") };
 
   return (
     <AuthShell
-      eyebrow="ESPACE PROFESSIONNEL"
+      eyebrow={t("login.eyebrow")}
       title={
         <>
-          Accédez à vos <em>demandes de gros.</em>
+          {t("login.title")} <em>{t("login.accent")}</em>
         </>
       }
-      lead="Connectez-vous pour que chaque demande WhatsApp transmette automatiquement votre établissement, votre téléphone et votre wilaya."
+      lead={t("login.lead")}
     >
       <LoginForm next={next} notice={notice} />
     </AuthShell>

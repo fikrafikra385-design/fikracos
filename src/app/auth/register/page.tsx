@@ -3,22 +3,26 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { RegisterForm } from "@/components/auth/register-form";
 import { getSession } from "@/lib/auth";
+import { getT } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "Inscription professionnelle — Paracos" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("reg.meta") };
+}
 
 export default async function RegisterPage() {
-  const session = await getSession();
+  const [session, { t }] = await Promise.all([getSession(), getT()]);
   if (session?.profile) redirect("/compte");
 
   return (
     <AuthShell
-      eyebrow="OUVERTURE DE COMPTE PRO"
+      eyebrow={t("reg.eyebrow")}
       title={
         <>
-          Un compte, <em>des devis plus rapides.</em>
+          {t("reg.title")} <em>{t("reg.accent")}</em>
         </>
       }
-      lead="Réservé aux pharmacies, médecins, chirurgiens-dentistes et parapharmacies. Vos coordonnées sont jointes à chaque demande WhatsApp, le commercial vous répond sans aller-retour."
+      lead={t("reg.lead")}
     >
       <RegisterForm />
     </AuthShell>
