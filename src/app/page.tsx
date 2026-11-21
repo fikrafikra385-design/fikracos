@@ -28,7 +28,6 @@ export default async function HomePage() {
   const categories = deriveCategories(products);
   const stats = catalogStats(products, brands);
   const firstPage = filterCatalog(products, {});
-  const labs = brandOptions(products);
 
   // Hero label cycles through real references that have a photo, one per brand.
   const seenBrands = new Set<string>();
@@ -43,7 +42,7 @@ export default async function HomePage() {
     .slice(0, 8)
     .map((p) => ({ id: p.id, name: p.name, sku: p.sku, brand: p.brand, category: p.category_name, image: p.images[0] }));
   const demoProduct = showcase[0] ?? products[0] ?? null;
-  const fallbackBrands = labs
+  const fallbackBrands = brandOptions(products)
     .slice()
     .sort((a, b) => b.count - a.count)
     .slice(0, 24)
@@ -56,7 +55,7 @@ export default async function HomePage() {
         <Hero stats={stats} showcase={showcase} />
         <StatsStrip stats={stats} />
         <Audience />
-        <Catalog initial={firstPage} totalProducts={products.length} categories={categories} brands={labs} />
+        <Catalog initial={firstPage} totalProducts={products.length} categories={categories} />
         <Process />
         <WhatsAppDemo product={demoProduct ? { name: demoProduct.name, sku: demoProduct.sku } : null} />
         <BrandWall brands={brands} fallback={fallbackBrands} t={t} />

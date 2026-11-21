@@ -33,7 +33,6 @@ export function Header() {
     { label: t("nav.catalog"), href: "/#catalogue" },
     { label: t("nav.rayons"), href: "/#rayons" },
     { label: t("nav.process"), href: "/#processus" },
-    { label: t("nav.labs"), href: "/#laboratoires" },
     { label: t("nav.faq"), href: "/#questions" },
   ];
 

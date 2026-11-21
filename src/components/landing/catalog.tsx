@@ -12,20 +12,17 @@ import { SectionHeading } from "./section-heading";
 import { useI18n } from "@/components/i18n-provider";
 
 /**
- * FR-01: instant filter by category, laboratory and text (name, laboratory,
- * SKU). Filtering runs on the server over the cached catalog; the browser
+ * FR-01: instant filter by category and text (name, laboratory, SKU). Filtering runs on the server over the cached catalog; the browser
  * only ever holds the pages it has displayed.
  */
 export function Catalog({
   initial,
   totalProducts,
   categories,
-  brands,
 }: {
   initial: CatalogPage;
   totalProducts: number;
   categories: CategoryB2B[];
-  brands: Array<{ name: string; count: number }>;
 }) {
   const reduce = useReducedMotion();
   const { t } = useI18n();
@@ -33,7 +30,7 @@ export function Catalog({
   const setQuery = useUI((s) => s.setSearchQuery);
   const category = useUI((s) => s.activeCategory);
   const setCategory = useUI((s) => s.setActiveCategory);
-  const [brand, setBrand] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [onlyNew, setOnlyNew] = useState(false);
   const [items, setItems] = useState<ProductB2B[]>(initial.items);
   const [total, setTotal] = useState(initial.total);
@@ -47,7 +44,6 @@ export function Catalog({
     const p = new URLSearchParams({ offset: String(offset), limit: String(CATALOG_PAGE_SIZE) });
     if (query.trim()) p.set("q", query.trim());
     if (category) p.set("category", category);
-    if (brand) p.set("brand", brand);
     if (onlyNew) p.set("new", "1");
     return p.toString();
   };
@@ -80,7 +76,7 @@ export function Catalog({
     const id = setTimeout(() => void load(0), 220);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, category, brand, onlyNew]);
+  }, [query, category, onlyNew]);
 
   // FR-06 Search event, debounced so typing produces one event.
   useEffect(() => {
@@ -100,7 +96,8 @@ export function Catalog({
     if (c) trackMetaEvent("ViewCategory", { category_id: c.id, content_name: c.name, content_category: c.name, content_type: "product_group" });
   }, [category, categories]);
 
-  const filtersActive = Boolean(query || category || brand || onlyNew);
+  const activeCount = Number(Boolean(category)) + Number(onlyNew);
+  const filtersActive = Boolean(query || category || onlyNew);
 
   return (
     <section id="catalogue" className="b2b-section b2b-catalog">
@@ -129,7 +126,7 @@ export function Catalog({
         </div>
 
         <div className="b2b-filters" role="toolbar" aria-label={t("cat.filtersAria")}>
-          <div className="b2b-chips">
+          <div className="b2b-chips is-desktop">
             <button type="button" className={!category ? "is-active" : ""} onClick={() => setCategory(null)}>
               {t("cat.all")} <span>{totalProducts.toLocaleString("fr-DZ")}</span>
             </button>
@@ -144,25 +141,66 @@ export function Catalog({
               </button>
             ))}
           </div>
-          <div className="b2b-filter-side">
-            <label className="b2b-select">
-              <SlidersHorizontal size={14} />
-              <select value={brand} onChange={(e) => setBrand(e.target.value)} aria-label={t("cat.labAria")}>
-                <option value="">{t("cat.allLabs")}</option>
-                {brands.map((b) => (
-                  <option key={b.name} value={b.name}>
-                    {b.name} ({b.count})
-                  </option>
-                ))}
-              </select>
-            </label>
+          <div className="b2b-filter-side is-desktop">
             <label className="b2b-toggle">
               <input type="checkbox" checked={onlyNew} onChange={(e) => setOnlyNew(e.target.checked)} />
               <span aria-hidden="true" />
               {t("cat.new")}
             </label>
           </div>
+          <button
+            type="button"
+            className={`b2b-filter-button ${activeCount ? "is-on" : ""}`}
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen((o) => !o)}
+          >
+            <SlidersHorizontal size={14} />
+            {t("cat.filters")}
+            {activeCount ? ` (${activeCount})` : ""}
+          </button>
         </div>
+
+        {filtersOpen && (
+          <div className="b2b-filter-panel">
+            <div className="b2b-filter-panel-head">
+              <div>
+                <h3>{t("cat.refine")}</h3>
+              </div>
+              {activeCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCategory(null);
+                    setOnlyNew(false);
+                  }}
+                >
+                  <X size={13} /> {t("cat.clearFilters")}
+                </button>
+              )}
+            </div>
+            <h4>{t("cat.categories")}</h4>
+            <div className="b2b-filter-wrap">
+              <button type="button" className={!category ? "is-active" : ""} onClick={() => setCategory(null)}>
+                {t("cat.all")}
+              </button>
+              {categories.map((c) => (
+                <button
+                  type="button"
+                  key={c.id}
+                  className={category === c.slug ? "is-active" : ""}
+                  onClick={() => setCategory(category === c.slug ? null : c.slug)}
+                >
+                  {c.name}
+                </button>
+              ))}
+            </div>
+            <label className="b2b-toggle">
+              <input type="checkbox" checked={onlyNew} onChange={(e) => setOnlyNew(e.target.checked)} />
+              <span aria-hidden="true" />
+              {t("cat.new")}
+            </label>
+          </div>
+        )}
 
         <p className={`b2b-results ${loading ? "is-loading" : ""}`} aria-live="polite">
           {t(total > 1 ? "cat.resultMany" : "cat.resultOne", { n: total.toLocaleString("fr-DZ") })}
@@ -172,7 +210,6 @@ export function Catalog({
               onClick={() => {
                 setQuery("");
                 setCategory(null);
-                setBrand("");
                 setOnlyNew(false);
               }}
             >
