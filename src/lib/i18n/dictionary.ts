@@ -36,7 +36,7 @@ const fr = {
   "hero.title1": "Votre fournisseur et grossiste parapharmaceutique",
   "hero.title2": "de référence en Algérie.",
   "hero.lead":
-    "Distribution directe pour pharmacies, parapharmacies, cabinets médicaux et dentaires. Disponibilité en volume garantie. Les tarifs de gros sont communiqués sur demande, par un commercial, directement sur WhatsApp.",
+    "Distribution directe pour pharmacies, parapharmacies, laboratoires, cabinets médicaux et dentaires. Disponibilité en volume garantie. Les tarifs de gros sont communiqués sur demande, par un commercial, directement sur WhatsApp.",
   "hero.cta": "Parcourir le catalogue",
   "hero.openAccount": "Ouvrir un compte pro",
   "hero.factPriceT": "Prix",
@@ -84,7 +84,10 @@ const fr = {
   "aud.paraTitle": "Parapharmacies",
   "aud.paraText": "Les gammes des grands laboratoires en volume, avec les fiches produits pour vos rayons.",
   "aud.paraNeeds": "Grandes marques|Volumes|Fiches produits",
-  "aud.other": "Laboratoires : choisissez « Laboratoire » à l’inscription. Clinique ou centre de soins : « Autre ».",
+  "aud.laboTitle": "Laboratoires",
+  "aud.laboText": "Laboratoires d’analyses et de production : gants, désinfection, hygiène et consommables commandés en volume.",
+  "aud.laboNeeds": "Consommables|Désinfection|Protection",
+  "aud.other": "Clinique, centre de soins ou autre structure de santé : choisissez « Autre » à l’inscription.",
   "aud.create": "Créer un compte",
 
   // Catalog
@@ -347,7 +350,7 @@ const ar: Record<DictKey, string> = {
   "hero.title1": "مورّدكم وموزّعكم بالجملة للمواد شبه الصيدلانية",
   "hero.title2": "المرجعي في الجزائر.",
   "hero.lead":
-    "توزيع مباشر للصيدليات وشبه الصيدليات والعيادات الطبية وعيادات طب الأسنان، مع توفّر مضمون بالكميات. تُبلَّغ أسعار الجملة عند الطلب من طرف مكلّف تجاري، مباشرةً عبر واتساب.",
+    "توزيع مباشر للصيدليات وشبه الصيدليات والمخابر والعيادات الطبية وعيادات طب الأسنان، مع توفّر مضمون بالكميات. تُبلَّغ أسعار الجملة عند الطلب من طرف مكلّف تجاري، مباشرةً عبر واتساب.",
   "hero.cta": "تصفّح الكتالوج",
   "hero.openAccount": "فتح حساب مهني",
   "hero.factPriceT": "الأسعار",
@@ -393,7 +396,10 @@ const ar: Record<DictKey, string> = {
   "aud.paraTitle": "شبه الصيدليات",
   "aud.paraText": "تشكيلات كبرى المخابر بالكميات، مع البطاقات التقنية لرفوفكم.",
   "aud.paraNeeds": "علامات كبرى|كميات|بطاقات المنتجات",
-  "aud.other": "المخابر: اختاروا «مخبر» عند التسجيل. العيادات ومراكز العلاج: «أخرى».",
+  "aud.laboTitle": "المخابر",
+  "aud.laboText": "مخابر التحاليل والإنتاج: قفّازات وتطهير ونظافة ومستهلكات تُطلب بالكميات.",
+  "aud.laboNeeds": "مستهلكات|تطهير|وقاية",
+  "aud.other": "عيادة أو مركز علاج أو هيكل صحي آخر: اختاروا «أخرى» عند التسجيل.",
   "aud.create": "إنشاء حساب",
 
   "cat.eyebrow": "الكتالوج المهني",

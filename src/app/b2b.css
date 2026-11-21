@@ -89,7 +89,7 @@
 
 /* Audience ------------------------------------------------------------------ */
 .b2b-audience { background: #fff; }
-.b2b-audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 52px; }
+.b2b-audience-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 52px; }
 .b2b-audience-card { position: relative; padding: 28px 24px; border: 1px solid #e4eaf1; border-radius: 12px; background: var(--b2b-paper); transition: border-color .3s, transform .4s var(--b2b-ease), box-shadow .4s; }
 .b2b-audience-card:hover { border-color: #07357040; transform: translateY(-4px); box-shadow: 0 24px 50px -28px #07357040; }
 .b2b-audience-icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid var(--b2b-line); color: var(--b2b-ink); }
@@ -393,7 +393,7 @@
 /* Responsive ---------------------------------------------------------------- */
 @media (max-width: 1200px) {
   .b2b-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .b2b-audience-grid { grid-template-columns: repeat(2, 1fr); }
+  .b2b-audience-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .b2b-kpis { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 1100px) {

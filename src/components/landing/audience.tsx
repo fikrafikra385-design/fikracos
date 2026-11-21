@@ -8,11 +8,12 @@ import { SectionHeading } from "./section-heading";
 import type { InstitutionType } from "@/lib/types";
 import { useI18n } from "@/components/i18n-provider";
 
-const AUDIENCES: Array<{ type: InstitutionType; key: "pharma" | "med" | "dent" | "para" }> = [
+const AUDIENCES: Array<{ type: InstitutionType; key: "pharma" | "med" | "dent" | "para" | "labo" }> = [
   { type: "PHARMACIE", key: "pharma" },
   { type: "MEDECIN", key: "med" },
   { type: "MEDECIN_DENTISTE", key: "dent" },
   { type: "PARAPHARMACIE", key: "para" },
+  { type: "LABORATOIRE", key: "labo" },
 ];
 
 export function Audience() {
