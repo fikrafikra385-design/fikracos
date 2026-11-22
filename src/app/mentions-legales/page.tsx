@@ -15,7 +15,7 @@ export default function Page() {
       <p>Application hébergée par Vercel Inc. (région Francfort) ; base de données Supabase.</p>
       <h2>Contenu</h2>
       <p>
-        Les fiches produits proviennent du catalogue ParaFikra. Aucune information de prix n’est publiée sur ce site :
+        Les fiches produits sont publiées à titre d’information. Aucune information de prix n’est publiée sur ce site :
         les conditions commerciales sont communiquées individuellement aux professionnels.
       </p>
     </LegalPage>

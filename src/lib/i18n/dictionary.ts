@@ -58,7 +58,7 @@ const fr = {
   // Stats
   "stats.aria": "Le catalogue en chiffres",
   "stats.products": "Références disponibles",
-  "stats.productsNote": "Même catalogue que ParaFikra",
+  "stats.productsNote": "Mises à jour en continu",
   "stats.brands": "Laboratoires & marques",
   "stats.brandsNote": "Circuits officiels",
   "stats.categories": "Rayons spécialisés",
@@ -96,7 +96,7 @@ const fr = {
   "cat.title": "Toutes les références,",
   "cat.accent": "au même endroit.",
   "cat.lead":
-    "Fiches issues du catalogue ParaFikra, mises à jour en continu. Les tarifs de gros et les disponibilités sont confirmés par le commercial.",
+    "Fiches mises à jour en continu. Les tarifs de gros et les disponibilités sont confirmés par le commercial.",
   "cat.searchPlaceholder": "Nom, laboratoire ou SKU",
   "cat.searchAria": "Rechercher dans le catalogue",
   "cat.clear": "Effacer la recherche",
@@ -188,9 +188,9 @@ const fr = {
   "faq.q3": "Le compte est-il obligatoire pour commander ?",
   "faq.a3":
     "Non. Sans compte, la demande WhatsApp contient le produit et sa référence. Avec un compte confirmé, elle inclut aussi vos coordonnées professionnelles, ce qui évite les échanges préalables.",
-  "faq.q4": "Les produits sont-ils les mêmes que sur ParaFikra ?",
+  "faq.q4": "Le catalogue est-il à jour ?",
   "faq.a4":
-    "Oui. Fikracos lit directement le catalogue ParaFikra. Une fiche ajoutée ou modifiée côté ParaFikra apparaît ici sans intervention.",
+    "Oui. Les fiches produits sont mises à jour en continu. Le commercial confirme la disponibilité et les conditions de gros au moment de votre demande.",
   "faq.q5": "Comment se passe la livraison ?",
   "faq.a5":
     "Après confirmation du devis, la marchandise est expédiée au carton vers votre officine ou votre cabinet, dans les 58 wilayas. Les délais sont précisés par le commercial.",
@@ -206,7 +206,7 @@ const fr = {
   "footer.legal": "Mentions légales",
   "footer.privacy": "Confidentialité",
   "footer.terms": "Conditions professionnelles",
-  "footer.synced": "Catalogue synchronisé avec ParaFikra",
+  "footer.synced": "Catalogue mis à jour en continu",
   "float.aria": "Fikracos sur les réseaux",
   "float.instagram": "Instagram Fikracos",
   "float.facebook": "Facebook Fikracos",
@@ -214,7 +214,7 @@ const fr = {
 
   // Auth shell
   "auth.back": "Retour au catalogue",
-  "auth.point1": "Catalogue complet ParaFikra",
+  "auth.point1": "Catalogue complet de parapharmacie professionnelle",
   "auth.point2": "Demandes WhatsApp pré-remplies avec vos coordonnées",
   "auth.point3": "Devis de gros traité par un commercial dédié",
 
@@ -374,7 +374,7 @@ const ar: Record<DictKey, string> = {
 
   "stats.aria": "الكتالوج بالأرقام",
   "stats.products": "مرجع متوفّر",
-  "stats.productsNote": "نفس كتالوج بارافكرة",
+  "stats.productsNote": "محدَّثة باستمرار",
   "stats.brands": "مخبر وعلامة",
   "stats.brandsNote": "قنوات رسمية",
   "stats.categories": "قسم متخصّص",
@@ -409,7 +409,7 @@ const ar: Record<DictKey, string> = {
   "cat.eyebrow": "الكتالوج المهني",
   "cat.title": "كلّ المراجع،",
   "cat.accent": "في مكان واحد.",
-  "cat.lead": "بطاقات من كتالوج بارافكرة، محدَّثة باستمرار. يؤكّد المكلّف التجاري أسعار الجملة والتوفّر.",
+  "cat.lead": "بطاقات محدَّثة باستمرار. يؤكّد المكلّف التجاري أسعار الجملة والتوفّر.",
   "cat.searchPlaceholder": "الاسم أو المخبر أو المرجع",
   "cat.searchAria": "البحث في الكتالوج",
   "cat.clear": "مسح البحث",
@@ -496,8 +496,8 @@ const ar: Record<DictKey, string> = {
   "faq.q3": "هل الحساب ضروري للطلب؟",
   "faq.a3":
     "لا. دون حساب، تتضمّن رسالة واتساب المنتج ومرجعه. ومع حساب مؤكَّد، تتضمّن أيضًا معلوماتكم المهنية، ما يغني عن تبادل الرسائل المسبق.",
-  "faq.q4": "هل المنتجات هي نفسها الموجودة في بارافكرة؟",
-  "faq.a4": "نعم. تقرأ فكراكوس كتالوج بارافكرة مباشرةً، وكلّ بطاقة تُضاف أو تُعدَّل هناك تظهر هنا دون أيّ تدخّل.",
+  "faq.q4": "هل الكتالوج محدَّث؟",
+  "faq.a4": "نعم. تُحدَّث بطاقات المنتجات باستمرار، ويؤكّد المكلّف التجاري التوفّر وشروط الجملة عند طلبكم.",
   "faq.q5": "كيف يتمّ التوصيل؟",
   "faq.a5":
     "بعد تأكيد عرض السعر، تُشحَن البضاعة بالكرتون إلى صيدليتكم أو عيادتكم في الولايات الـ58، ويحدّد المكلّف التجاري الآجال.",
@@ -512,14 +512,14 @@ const ar: Record<DictKey, string> = {
   "footer.legal": "الإشعار القانوني",
   "footer.privacy": "الخصوصية",
   "footer.terms": "الشروط المهنية",
-  "footer.synced": "كتالوج متزامن مع بارافكرة",
+  "footer.synced": "كتالوج محدَّث باستمرار",
   "float.aria": "فكراكوس على الشبكات الاجتماعية",
   "float.instagram": "إنستغرام فكراكوس",
   "float.facebook": "فيسبوك فكراكوس",
   "float.whatsapp": "واتساب المصلحة التجارية لفكراكوس",
 
   "auth.back": "العودة إلى الكتالوج",
-  "auth.point1": "كتالوج بارافكرة كاملًا",
+  "auth.point1": "كتالوج كامل لشبه الصيدلية المهنية",
   "auth.point2": "طلبات واتساب جاهزة بمعلوماتكم",
   "auth.point3": "عرض سعر الجملة يعالجه مكلّف تجاري مخصّص",
 
